@@ -121,6 +121,27 @@ input[type=range]{width:100%;accent-color:var(--pink);height:32px}
 .pf figcaption li{margin:0 0 6px;break-inside:avoid}
 .pf figcaption p{margin:10px 0 0;color:var(--mute)}
 @media(max-width:660px){.dg{min-width:620px}.pf{padding:14px}}
+/* lecture notes */
+.lec{border-top:3px solid var(--vio);padding-top:18px;margin-top:34px}
+.lec:first-of-type{margin-top:10px}
+.lec h3{font-size:26px;margin:0 0 4px}
+.lec .who{color:var(--mute);font-size:15px;margin:0 0 6px}
+.lec h4{font-family:Outfit,sans-serif;font-size:18px;color:var(--vio);margin:18px 0 6px}
+.lec ul{margin:0;padding-left:20px}.lec li{margin:4px 0}
+.bars{display:grid;gap:5px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.bar .tr{height:16px;background:var(--paleV);border-radius:4px;position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;background:var(--vio);border-radius:4px}
+.bar .tr.hl i{background:var(--pink)}
+.bar .tr::after{content:"";position:absolute;top:-3px;bottom:-3px;left:calc(100% * var(--one,.0625));border-left:2px dashed var(--pink)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+details.tica{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:4px 16px;background:var(--card)}
+details.tica summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px;color:var(--vio)}
+details.tica ol{padding-left:22px;margin:0 0 12px}
+details.tica li{margin:0 0 10px}
+details.tica .an{display:block;color:var(--ok);font-weight:600}
+.eq3{font-family:Outfit,sans-serif;font-size:19px;color:var(--vio);background:var(--paleV);border-radius:10px;padding:10px 16px;display:inline-grid;gap:2px}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:800px){.deck,.lab,.notes{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--vio)}.side{grid-template-columns:1fr}.count{margin-left:0}}
@@ -164,7 +185,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <symbol id="virD3" viewBox="-24 -24 48 48"><use href="#vir" x="-24" y="-24" width="48" height="48"/><g fill="var(--ag)"><rect x="17.5" y="-3.5" width="7" height="7"/><rect x="11.3" y="-18.3" width="7" height="7"/><rect x="11.3" y="11.3" width="7" height="7"/></g></symbol>
 <symbol id="ab" viewBox="-12 -14 24 28"><path d="M0 13V1M0 1L-9-10M0 1L9-10" stroke="var(--bcs)" stroke-width="3.4" fill="none" stroke-linecap="round"/></symbol>
 </defs></svg>
-<nav><div class="wrap"><a href="#cards">Flashcards</a><a href="#diagrams">Process diagrams</a><a href="#notes">Study sheet</a><a href="#lab">R₀ and herd immunity lab</a><a href="#quiz">Practice quiz</a></div></nav>
+<nav><div class="wrap"><a href="#cards">Flashcards</a><a href="#diagrams">Process diagrams</a><a href="#lectures">Lecture notes</a><a href="#notes">Study sheet</a><a href="#lab">R₀ and herd immunity lab</a><a href="#quiz">Practice quiz</a></div></nav>
 
 <section class="band" id="diagrams"><div class="wrap">
 <h2>Process diagrams</h2>
@@ -491,6 +512,193 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </svg></div>
 <figcaption><p>When enough people are immune, an infected person mostly meets immune people, so transmission stops before it reaches babies, the elderly or immunocompromised people. The share needed is V<sub>c</sub> = (1 − 1/R₀)/E. The higher R₀, the more coverage it takes.</p></figcaption>
 </figure>
+</div></section>
+
+<section class="band" id="lectures"><div class="wrap">
+<h2>Lecture notes</h2>
+<p class="lede">Notes from the three lecture decks (5.01–5.03), focused on what the slides add beyond the readings. The class questions (IKE and TICA) are under each lecture, with answers.</p>
+<div class="notes" style="grid-template-columns:minmax(0,1fr)">
+
+<div class="lec">
+<h3>5.01 Virus structure, function and evolution</h3>
+<p class="who">Richards and Spencer</p>
+<div class="notes">
+<div>
+<h4>What a virus is</h4>
+<ul>
+<li>An infectious particle: nucleic acid inside a protein shell (capsid). It <b>can't reproduce or use energy on its own</b>; it must infect a cell and hijack its machinery.</li>
+<li><b>Enveloped</b> viruses (like flu) add a lipid membrane around the capsid, with proteins (glycoproteins) that help infection.</li>
+</ul>
+<h4>Influenza facts from the slides</h4>
+<ul>
+<li>Infects birds and mammals. Symptoms: fever, sore throat, chills, muscle pain, cough; can progress to pneumonia and death.</li>
+<li>Spread by coughs and sneezes (droplets, aerosols) and contaminated surfaces.</li>
+<li>5–15% of the world catches flu each year: millions of severe cases, hundreds of thousands of deaths. Deaths fall mostly on the <b>elderly</b>.</li>
+<li><b>Pandemic</b> flu infects and kills far more than seasonal flu and usually comes from a <b>new strain</b> entering humans quickly.</li>
+<li><b>1918:</b> 17–100 million deaths (1–6% of the world), unusually deadly in healthy 15–35-year-olds. WWI and poor data sharing slowed the response; no vaccines or antivirals yet. 2009 was far less deadly.</li>
+<li>Flu spills over between species, e.g. bird flu in Georgia chicken farms.</li>
+</ul>
+<h4>Classifying viruses by genome</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Type</th><th>Examples</th><th>Replication</th><th>Transcription</th></tr></thead><tbody>
+<tr><td>dsDNA</td><td>herpes-, pox-, adenoviruses</td><td>Host DNA polymerase</td><td>Host RNA polymerase makes mRNA</td></tr>
+<tr><td>+ssRNA (positive sense)</td><td>coronaviruses</td><td>Needs RdRp</td><td>Some go straight to host ribosomes: the genome already reads like mRNA</td></tr>
+<tr><td>−ssRNA (negative sense)</td><td>influenza, Ebola, rabies, measles</td><td>Needs RdRp</td><td>Needs RdRp to make the mRNA</td></tr>
+</tbody></table></div>
+<p class="note">RdRp = RNA-dependent RNA polymerase: builds an RNA strand complementary to an RNA template. Our cells don't have it, so the virus brings it.</p>
+</div>
+<div>
+<h4>Influenza's RNA, step by step</h4>
+<ul>
+<li>Genome is <b>−ssRNA</b> (vRNA), complementary to mRNA, like a DNA template strand.</li>
+<li><b>Transcription:</b> RdRp copies vRNA into mRNA (+ssRNA), which gets translated into viral proteins.</li>
+<li><b>Replication:</b> RdRp copies vRNA into cRNA (+ssRNA), then copies cRNA back into new vRNA for new viruses.</li>
+<li>Both happen in the <b>nucleus</b>.</li>
+<li>Complementary strands are antiparallel: genome 5′-GUCGAA-3′ gives mRNA <b>5′-UUCGAC-3′</b>.</li>
+</ul>
+<h4>Making envelope proteins</h4>
+<ul>
+<li>Envelope glycoproteins are made by <b>ER-bound ribosomes</b>, then modified in the ER and Golgi and shipped to the plasma membrane. Internal proteins come from free ribosomes.</li>
+<li>The new virus buds out wrapped in host membrane.</li>
+</ul>
+<h4>Viruses evolve</h4>
+<ul>
+<li>Evolution = change in allele frequencies in a population. All the mechanisms apply to flu: mutation, natural selection, genetic drift and gene flow (including spillover and reassortment).</li>
+<li><b>Antigenic drift</b> (point mutations): flu mutates about <b>100× faster</b> than humans: about 1.5 × 10⁻⁶ vs 1.1 × 10⁻⁸ per base pair per generation. RdRp makes copying mistakes, and there are many very short generations.</li>
+<li><b>Main selective pressure = host immune memory.</b> Immunity to a strain's surface proteins blocks reinfection or cuts replication.</li>
+<li><b>Viral fitness = number of new infectious viruses produced.</b> Fitness falls as more hosts are already immune, so <b>novel</b> surface proteins are selected for.</li>
+<li><b>Antigenic shift:</b> flu passes between waterfowl, pigs and humans. If two strains infect one cell, their segments mix freely and a new virus comes out with a mix of segments (reassortment).</li>
+<li><b>Pandemics usually come from antigenic shift</b>, because the new strain is unfamiliar to most immune systems. 2009 H1N1 was a reassortant with segments from bird, human and swine lineages.</li>
+</ul>
+</div>
+</div>
+<details class="tica"><summary>Class questions with answers (5.01)</summary><ol>
+<li>To skip transcription, what features must a +ssRNA genome have? 5′ cap, poly-A tail, uracil instead of thymine, all of these, none of these.<span class="an">All of these: it has to look like mRNA so the ribosome will read it. (My answer; the slides don't show one.)</span></li>
+<li>The only virus type that can act like mRNA in the host cell is…<span class="an">Positive-sense ssRNA, because it contains the “code” for the protein.</span></li>
+<li>Influenza genomic RNA is 5′-GUCGAA-3′. What mRNA is transcribed?<span class="an">5′-UUCGAC-3′ (complementary and antiparallel).</span></li>
+<li>IKE: Viral envelope proteins are synthesized by…<span class="an">B. ER-bound ribosomes. (Slide answer.)</span></li>
+<li>Where are the viral envelope glycoproteins manufactured?<span class="an">In the ER and Golgi: made on rough-ER ribosomes, then modified.</span></li>
+<li>IKE: Two flu strains infect one cell and new viruses contain segments from both. What is this and why does it matter?<span class="an">D. Reassortment: whole genome segments are exchanged, making new combinations of viral genes. (Slide answer.)</span></li>
+<li>IKE: Why do flu viruses with mutations in a surface protein become more common?<span class="an">D. Viruses with pre-existing mutations that reduce antibody binding have an advantage and leave more descendants. Viruses don't mutate “in response to” antibodies. (Slide answer.)</span></li>
+<li>Primary reason new flu strains are more likely to cause pandemics?<span class="an">They are unfamiliar to most human immune systems.</span></li>
+<li>Each strain makes 1000 viruses per infection. Which has the highest fitness: 0%, 30%, 50% or 70% of people previously infected?<span class="an">The strain no one has been infected by before: more hosts are susceptible, so more new infections.</span></li>
+<li>Which scenario is antigenic shift?<span class="an">(b): cells infected by both strains release new strains with different combinations of the two strains' genome segments. (c) is drift (one missense mutation); (a) is just selection between existing strains.</span></li>
+<li>Which type of viral evolution most likely produces a pandemic strain directly?<span class="an">Antigenic shift.</span></li>
+</ol></details>
+</div>
+
+<div class="lec">
+<h3>5.02 Infectious disease spread</h3>
+<p class="who">Richards</p>
+<div class="notes">
+<div>
+<h4>What makes a disease infectious</h4>
+<ul>
+<li>Caused by pathogenic microorganisms that can spread, directly or indirectly, from one host to another. <b>The pathogen is not the disease itself.</b></li>
+<li>Two people exposed to the same pathogen can have different outcomes, and the outside environment can change how disease shows up.</li>
+</ul>
+<h4>The infectious disease triad</h4>
+<p>Disease sits where <b>agent</b>, <b>host</b> and <b>environment</b> overlap. For flu:</p>
+<ul>
+<li><b>Agent:</b> how infectious is this strain? How much does it damage cells? (e.g. its surface proteins)</li>
+<li><b>Host:</b> how effective is the immune system? Has it seen this strain before? (e.g. hand-washing behaviour)</li>
+<li><b>Environment:</b> e.g. whether antivirals are available, whether nutritious food is affordable, crowding, season.</li>
+</ul>
+<h4>R₀</h4>
+<ul>
+<li>The number of new hosts infected by a single infectious host <b>in an entirely susceptible population</b>.</li>
+<li>Set by traits of the pathogen and host and by the environment.</li>
+<li><b>R₀ &lt; 1</b>: each case infects less than one other, so the disease dies out fast. <b>R₀ &gt; 1</b> is the condition for an epidemic. R₀ can't be negative.</li>
+<li><b>R₀ measures spread, not severity.</b></li>
+<li>Same idea as R₀ in ecology life tables (offspring per individual; above 1 the population grows). Here the “offspring” are new infections.</li>
+<li><b>Hard to measure directly:</b> by the time you study it, the population is no longer fully susceptible, and it's very hard to know who infected whom. So we estimate R₀ with a model.</li>
+</ul>
+</div>
+<div>
+<h4>The SIR model</h4>
+<ul>
+<li><b>S</b> = not infected but can be. <b>I</b> = infected and infectious. <b>R</b> = recovered and immune to reinfection (an assumption of this model).</li>
+<li>Transmission moves S → I at rate <b>βSI</b>. β = rate at which susceptibles become infected per infected person.</li>
+<li>Recovery moves I → R at rate <b>γI</b>. γ = per-capita recovery rate; <b>1/γ = time spent infected</b>.</li>
+</ul>
+<div class="eq3"><span>dS/dt = −βSI</span><span>dI/dt = βSI − γI</span><span>dR/dt = γI</span></div>
+<p style="margin:10px 0 0"><span class="eq3">R₀ = transmission rate / recovery rate = βSI / γI = βS / γ</span></p>
+<p class="note">The course textbook writes the transmission rate as <i>a</i> and recovery as <i>b</i>; the slides use β and γ.</p>
+<h4>Flu R₀ by type (slide table, median)</h4>
+<div class="bars" id="fluBars"></div>
+<p class="note">All are above 1, so all can cause epidemics. 1918 and 1968 (1.80) spread fastest.</p>
+<h4>R₀ can get a lot higher than flu</h4>
+<div class="bars" id="r0Bars"></div>
+<p class="note">Values read off the slide chart, so approximate. The dashed line is R₀ = 1. The slide puts measles near 15; the reading says 18, so expect either. Smallpox is the only human pathogen ever eradicated; MERS is watched for a pandemic after spillover from camels; SARS-CoV-2 causes COVID; rhinovirus causes colds.</p>
+</div>
+<div class="full">
+<h4>Herd immunity</h4>
+<ul>
+<li>Immune people are protected as usual, and <b>susceptibles are also better protected</b> in a partly immune population. If enough people are immune, the disease can't spread at all.</li>
+<li>Prior immunity in the slide's simulation of 100 people: fully susceptible → 94 infected; 40 already recovered → 44 infected (74% of susceptibles); 80 already recovered → 2 infected (6% of susceptibles).</li>
+<li>Risk of relying on <b>natural</b> herd immunity: many people must get sick first, and it only works if infection leaves lasting immunity.</li>
+</ul>
+</div>
+</div>
+<details class="tica"><summary>Class questions with answers (5.02)</summary><ol>
+<li>IKE: Which is NOT characteristic of an infectious disease?<span class="an">All of these are characteristic: caused by a microbe or virus reproducing in a host; different outcomes for people with the same exposure; the environment can change the disease. (Slide answer.)</span></li>
+<li>Match to the triad: (a) flu surface proteins, (b) hand-washing in a population, (c) availability of antivirals, (d) affordability of nutritious food.<span class="an">(a) agent; (b) host (behaviour); (c) environment; (d) environment. (My answer; (b) could be argued as environment if the question means community norms.)</span></li>
+<li>IKE: A disease caused an epidemic. Which R₀ values are possible: −0.5, 0.5, 1.5, 10.5?<span class="an">1.5 and 10.5. An epidemic needs R₀ &gt; 1, and R₀ can't be negative. (Slide answer.)</span></li>
+<li>Which flu types would become epidemics? Which spreads fastest?<span class="an">All of them (all R₀ &gt; 1). Fastest: 1918 and 1968 pandemic strains (R₀ ≈ 1.80).</span></li>
+<li>People wear face coverings when sick. Effect on R₀?<span class="an">Decreases R₀ because it decreases β.</span></li>
+<li>A cheap antiviral shortens flu infections. Effect on R₀?<span class="an">Decreases R₀ because it increases γ (less time infectious).</span></li>
+<li>A flu strain with R₀ = 1.4 reaches a small rural town but no epidemic follows. Why?<span class="an">R₀ is only an average. With one starting case, chance matters: the traveller may recover before infecting anyone. The town may also have prior immunity (fewer S), or low contact rates (lower β) in a small, spread-out population.</span></li>
+<li>Risks of relying on natural herd immunity?<span class="an">(c) many hosts must already have been sick, and (d) it only works if hosts become immune after infection. (a) is wrong because it protects susceptibles too; (b) is wrong because it lowers their risk.</span></li>
+</ol></details>
+</div>
+
+<div class="lec">
+<h3>5.03 Adaptive immune response</h3>
+<p class="who">Spencer</p>
+<div class="notes">
+<div>
+<h4>Antigens</h4>
+<ul>
+<li>An <b>antigen</b> is a bit of biological material that binds an antigen receptor.</li>
+<li>It can be <b>self</b> (pieces of our own characteristic proteins) or from an <b>invader</b> (pieces of the pathogen).</li>
+<li>Flu example: the virion is built of proteins the immune system can recognize: hemagglutinin (HA), neuraminidase (NA), M1 and M2 matrix proteins, nucleoprotein (NP). Each is recognized by cells specific to that antigen.</li>
+</ul>
+<h4>MHC presentation</h4>
+<ul>
+<li><b>All body cells have Class I MHC.</b> An infected cell shows viral protein pieces on MHC I, and cytotoxic T cells bind them.</li>
+<li><b>Only APCs have Class II MHC</b>; APCs have MHC I too. Helper T cells bind antigen on MHC II.</li>
+<li>Cast of the response: pathogen, antigens, infected body cell (MHC I), APC (MHC II and I).</li>
+</ul>
+<h4>Helper T cells start the chain</h4>
+<ul>
+<li>Each T and B cell lineage recognizes <b>one</b> antigen.</li>
+<li>When an APC activates a matching helper T cell, the helper T (1) divides by mitosis, making memory helper T cells, and (2) <b>stimulates the matching B cells and cytotoxic T cells</b>.</li>
+<li>B cells → plasma cells (secrete antibody against free pathogens) + memory B cells. Cytotoxic T cells → active CTLs (kill infected cells) + memory cytotoxic T cells.</li>
+</ul>
+</div>
+<div>
+<h4>Combinatorial joining (V(D)J)</h4>
+<ul>
+<li>During development each T and B lineage randomly joins gene segments, which <b>permanently removes</b> DNA segments in that lineage. <b>Combinatorial joining changes the DNA.</b></li>
+<li>Different random combinations of the same gene encode different antibodies. The constant (C) region is the same; the variable region forms the antigen-binding site.</li>
+<li>T cell receptors are encoded the same way. A TCR has variable and constant regions, a transmembrane region in the T cell membrane, and a disulfide bridge between its two chains.</li>
+<li><b>Why it's needed:</b> we have about 25 million T cells with unique TCRs but only about 19,000 protein-coding genes, so each receptor can't have its own gene.</li>
+</ul>
+<h4>Specificity and memory</h4>
+<ul>
+<li>Memory comes from <b>memory helper T</b>, <b>memory cytotoxic T</b> and <b>memory B</b> cells, which stay in circulation.</li>
+<li>On second exposure the response is <b>faster and larger</b>. On the slide graph, primary antibody peaks around day 15–20 at about 10 units; secondary peaks within days at about 100 (log scale).</li>
+</ul>
+<h4>Study tips from the slides</h4>
+<ul>
+<li>Turn each learning objective into a question and write the answer; check with peers.</li>
+<li>Don't just look at a diagram: <b>redraw it</b>. Familiarity isn't recall; can you recall it 3 times from memory and explain it to a novice?</li>
+<li>Map each learning objective onto the big humoral/cell-mediated overview figure.</li>
+</ul>
+</div>
+</div>
+</div>
+
+</div>
 </div></section>
 
 <section class="band" id="notes"><div class="wrap">
@@ -857,6 +1065,11 @@ re<=1?`Herd immunity: effective R is ${re.toFixed(2)} (≤ 1), so the outbreak f
 draw()};
 for(const id of ["r0","eff","cov"])$(id).addEventListener("input",lab);
 lab();
+
+// lecture R0 bars
+const bars=(id,rows,max,hl)=>{const el=$(id);el.style.setProperty("--one",1/max);el.innerHTML=rows.map(([n,v])=>`<div class="bar"><span>${n}</span><span class="tr${hl.includes(n)?" hl":""}"><i style="width:${v/max*100}%"></i></span><span>${v}</span></div>`).join("")};
+bars("fluBars",[["1918 pandemic",1.80],["1957 pandemic",1.65],["1968 pandemic",1.80],["2009 pandemic",1.46],["Seasonal flu",1.28]],2.4,["1918 pandemic","1968 pandemic"]);
+bars("r0Bars",[["Measles",14.7],["Polio",6],["Rhinovirus",6],["Smallpox",6],["MERS-CoV",4.5],["Flu, autumn 1918",3.8],["SARS-CoV-1",3.2],["HIV",2.8],["SARS-CoV-2",2.8],["Zika",2],["Ebola",1.9],["Flu H2N2 1957",1.65],["Flu, spring 1918",1.5],["Flu H1N1 2009",1.4]],16,["Measles"]);
 
 // quiz
 const Q=[
