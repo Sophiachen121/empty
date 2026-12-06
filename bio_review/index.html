@@ -13,7 +13,7 @@
    COLOUR white ground, hematoxylin #3d2c7a dominant, eosin #d6336c accent, pale pink fields
    TYPE Outfit display + Source Sans 3 text
    LAYOUT violet header band with card on it; then notes, lab, quiz bands; one column on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130f20);--ink:light-dark(#1d1830,#ece8f6);--mute:light-dark(#5d5674,#a9a1c2);--vio:light-dark(#3d2c7a,#b9a8f5);--vioBg:light-dark(#3d2c7a,#241a4a);--pink:light-dark(#d6336c,#ff7aa6);--pale:light-dark(#fbe7ee,#2a1830);--paleV:light-dark(#efeaff,#1d1636);--line:light-dark(#e2dcef,#352d52);--card:light-dark(#ffffff,#1b1530);--ok:light-dark(#1d7a4d,#5fd39a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130f20);--ink:light-dark(#1d1830,#ece8f6);--mute:light-dark(#5d5674,#a9a1c2);--vio:light-dark(#3d2c7a,#b9a8f5);--vioBg:light-dark(#3d2c7a,#241a4a);--pink:light-dark(#d6336c,#ff7aa6);--pale:light-dark(#fbe7ee,#2a1830);--paleV:light-dark(#efeaff,#1d1636);--line:light-dark(#e2dcef,#352d52);--card:light-dark(#ffffff,#1b1530);--ok:light-dark(#1d7a4d,#5fd39a);--tc:light-dark(#dcf3e6,#17382a);--tcs:light-dark(#1d7a4d,#5fd39a);--bc:light-dark(#fff0d4,#3a2c10);--bcs:light-dark(#b7791f,#f0b955);--kc:light-dark(#ffe1d3,#3d1d12);--kcs:light-dark(#d9480f,#ff8c5a);--ag:light-dark(#d99a1e,#f0b955)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
@@ -105,6 +105,22 @@ input[type=range]{width:100%;accent-color:var(--pink);height:32px}
 .opt.wrong{border-color:var(--pink);background:var(--pale)}
 .why{margin:8px 0 0;color:var(--mute)}
 .score{position:sticky;top:56px;z-index:2;display:inline-block;background:var(--vio);color:var(--bg);font-weight:700;padding:6px 14px;border-radius:99px}
+/* process diagrams */
+.pf{margin:0 0 44px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.pf h3{margin:0 0 4px}
+.pf .topicTag{font-size:14px;font-weight:700;color:var(--pink)}
+.dg{display:block;width:100%;height:auto;color:var(--ink);margin-top:10px}
+.dg text{font-family:"Source Sans 3",sans-serif;font-size:14px;fill:var(--ink)}
+.dg .sm{font-size:13px;fill:var(--mute)}
+.dg .t{font-weight:700}
+.dg .b circle{fill:var(--vio)}
+.dg .b text{fill:var(--bg);font-weight:700;font-size:13px;text-anchor:middle}
+.dg .seg{fill:var(--bg);font-weight:700;font-size:13px;text-anchor:middle}
+.ar{fill:none;stroke:currentColor;stroke-width:2}
+.pf figcaption ol{margin:12px 0 0;padding-left:22px;columns:2 320px;column-gap:36px}
+.pf figcaption li{margin:0 0 6px;break-inside:avoid}
+.pf figcaption p{margin:10px 0 0;color:var(--mute)}
+@media(max-width:660px){.dg{min-width:620px}.pf{padding:14px}}
 footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 @media(max-width:800px){.deck,.lab,.notes{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--vio)}.side{grid-template-columns:1fr}.count{margin-left:0}}
@@ -142,7 +158,340 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </div>
 </div>
 </header>
-<nav><div class="wrap"><a href="#cards">Flashcards</a><a href="#notes">Study sheet</a><a href="#lab">R₀ and herd immunity lab</a><a href="#quiz">Practice quiz</a></div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="vir" viewBox="-24 -24 48 48"><path d="M0-13V-19M9.2-9.2L13.4-13.4M13 0H19M9.2 9.2L13.4 13.4M0 13V19M-9.2 9.2L-13.4 13.4M-13 0H-19M-9.2-9.2L-13.4-13.4" stroke="var(--pink)" stroke-width="2.5"/><g fill="var(--pink)"><circle cy="-21" r="3"/><circle cx="14.8" cy="-14.8" r="3"/><circle cx="21" r="3"/><circle cx="14.8" cy="14.8" r="3"/><circle cy="21" r="3"/><circle cx="-14.8" cy="14.8" r="3"/><circle cx="-21" r="3"/><circle cx="-14.8" cy="-14.8" r="3"/><circle r="13"/></g><circle r="6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></symbol>
+<symbol id="virD1" viewBox="-24 -24 48 48"><use href="#vir" x="-24" y="-24" width="48" height="48"/><rect x="17.5" y="-3.5" width="7" height="7" fill="var(--ag)"/></symbol>
+<symbol id="virD3" viewBox="-24 -24 48 48"><use href="#vir" x="-24" y="-24" width="48" height="48"/><g fill="var(--ag)"><rect x="17.5" y="-3.5" width="7" height="7"/><rect x="11.3" y="-18.3" width="7" height="7"/><rect x="11.3" y="11.3" width="7" height="7"/></g></symbol>
+<symbol id="ab" viewBox="-12 -14 24 28"><path d="M0 13V1M0 1L-9-10M0 1L9-10" stroke="var(--bcs)" stroke-width="3.4" fill="none" stroke-linecap="round"/></symbol>
+</defs></svg>
+<nav><div class="wrap"><a href="#cards">Flashcards</a><a href="#diagrams">Process diagrams</a><a href="#notes">Study sheet</a><a href="#lab">R₀ and herd immunity lab</a><a href="#quiz">Practice quiz</a></div></nav>
+
+<section class="band" id="diagrams"><div class="wrap">
+<h2>Process diagrams</h2>
+<p class="lede">Each process drawn step by step. The numbered dots on a picture match the numbered steps under it.</p>
+
+<figure class="pf">
+<div class="topicTag">Adaptive immunity</div>
+<h3>1. Humoral response: from APC to antibodies</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 330" role="img" aria-label="An APC engulfs a virus and shows a peptide on MHC II; a matching helper T cell is activated and activates a B cell that bound the same antigen; the B cell divides into plasma cells, which secrete antibodies that coat free virus, and memory B cells.">
+<defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<path d="M35 160C30 105 85 90 120 105C165 95 182 140 172 168C182 212 140 245 100 236C52 240 38 205 35 160Z" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/>
+<circle cx="88" cy="150" r="24" fill="var(--bg)" stroke="var(--vio)" stroke-dasharray="4 3"/>
+<use href="#vir" x="70" y="132" width="36" height="36"/>
+<g fill="var(--pink)"><circle cx="118" cy="196" r="4"/><circle cx="132" cy="184" r="3.5"/><circle cx="104" cy="210" r="3.5"/></g>
+<path d="M168 150h16M184 140v20M184 140h7M184 160h7" stroke="var(--vio)" stroke-width="3" fill="none"/><circle cx="191" cy="150" r="5" fill="var(--pink)"/>
+<text x="198" y="182" class="sm">MHC II</text>
+<text x="104" y="264" text-anchor="middle" class="t">Antigen-presenting cell</text>
+<text x="104" y="282" text-anchor="middle" class="sm">macrophage, dendritic cell or B cell</text>
+<circle cx="300" cy="92" r="38" fill="var(--tc)" stroke="var(--tcs)" stroke-width="2"/>
+<path d="M262 96h-10M252 88v16" stroke="var(--tcs)" stroke-width="3" fill="none"/>
+<text x="300" y="97" text-anchor="middle" class="t">Helper T</text>
+<path d="M207 143L246 113" class="ar" marker-end="url(#m1)"/>
+<circle cx="300" cy="262" r="38" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2"/>
+<text x="300" y="267" text-anchor="middle" class="t">B cell</text>
+<use href="#ab" x="242" y="250" width="20" height="24" transform="rotate(-90 252 262)"/>
+<use href="#vir" x="207" y="247" width="30" height="30"/>
+<path d="M300 134V216" class="ar" marker-end="url(#m1)"/>
+<text x="310" y="180" class="sm">activates</text>
+<path d="M340 248L452 130" class="ar" marker-end="url(#m1)"/>
+<path d="M340 268H452" class="ar" marker-end="url(#m1)"/>
+<text x="372" y="260" class="sm">divides</text>
+<ellipse cx="500" cy="100" rx="44" ry="34" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2"/>
+<path d="M472 90q28-8 56 0M470 102q30-8 60 0M476 114q24-6 48 0" stroke="var(--bcs)" stroke-opacity=".6" stroke-width="2" fill="none"/>
+<use href="#ab" x="552" y="60" width="20" height="24" transform="rotate(60 562 72)"/>
+<use href="#ab" x="574" y="88" width="20" height="24" transform="rotate(90 584 100)"/>
+<use href="#ab" x="552" y="116" width="20" height="24" transform="rotate(120 562 128)"/>
+<text x="500" y="156" text-anchor="middle" class="t">Plasma cell</text>
+<circle cx="490" cy="266" r="30" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="532" cy="282" r="20" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="505" y="322" text-anchor="middle" class="t">Memory B cells</text>
+<use href="#vir" x="658" y="78" width="44" height="44"/>
+<use href="#ab" x="638" y="88" width="20" height="24" transform="rotate(90 648 100)"/>
+<use href="#ab" x="670" y="56" width="20" height="24" transform="rotate(180 680 68)"/>
+<use href="#ab" x="702" y="88" width="20" height="24" transform="rotate(-90 712 100)"/>
+<use href="#ab" x="670" y="120" width="20" height="24"/>
+<text x="680" y="170" text-anchor="middle" class="t">Antibodies coat</text>
+<text x="680" y="188" text-anchor="middle" class="t">free virus</text>
+<g class="b"><circle cx="88" cy="108" r="11"/><text x="88" y="112.5">1</text><circle cx="196" cy="122" r="11"/><text x="196" y="126.5">2</text><circle cx="242" cy="140" r="11"/><text x="242" y="144.5">3</text><circle cx="222" cy="226" r="11"/><text x="222" y="230.5">4</text><circle cx="284" cy="178" r="11"/><text x="284" y="182.5">5</text><circle cx="384" cy="166" r="11"/><text x="384" y="170.5">6</text><circle cx="680" cy="34" r="11"/><text x="680" y="38.5">7</text></g>
+</svg></div>
+<figcaption><ol>
+<li>An APC engulfs (phagocytoses) the pathogen and digests it into fragments.</li>
+<li>Peptide fragments are displayed on its MHC II proteins.</li>
+<li>A helper T cell whose TCR matches the peptide is activated. It divides into active and memory helper T cells.</li>
+<li>A B cell's surface antibody binds the same antigen. The B cell takes it in and shows the peptide on its own MHC II.</li>
+<li>The activated helper T cell recognizes that B cell and activates it.</li>
+<li>The B cell divides into plasma cells and memory B cells.</li>
+<li>Plasma cells secrete soluble antibodies that coat free virus so it can't infect cells.</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Adaptive immunity</div>
+<h3>2. Cell-mediated response: killing an infected cell</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 275" role="img" aria-label="An infected cell shows viral peptide on MHC I; a cytotoxic T cell, helped by a helper T cell, recognizes it with its TCR and kills the cell by apoptosis or enzymes.">
+<defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="20" y="30" width="270" height="200" rx="26" fill="var(--pale)" stroke="var(--pink)" stroke-width="2"/>
+<ellipse cx="100" cy="135" rx="48" ry="38" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/>
+<text x="100" y="140" text-anchor="middle" class="sm">Nucleus</text>
+<use href="#vir" x="183" y="13" width="34" height="34"/>
+<ellipse cx="190" cy="100" rx="9" ry="6" fill="var(--vio)" opacity=".55"/><ellipse cx="190" cy="112" rx="13" ry="8" fill="var(--vio)" opacity=".8"/>
+<path d="M203 108q10-8 20 0t20 0" stroke="var(--pink)" stroke-width="3" fill="none"/>
+<g fill="var(--pink)"><circle cx="238" cy="152" r="4"/><circle cx="252" cy="140" r="4"/></g>
+<path d="M276 150h14M290 140v20M290 140h7M290 160h7" stroke="var(--vio)" stroke-width="3" fill="none"/><circle cx="297" cy="150" r="5" fill="var(--pink)"/>
+<text x="298" y="128" text-anchor="middle" class="sm">MHC I</text>
+<text x="155" y="256" text-anchor="middle" class="t">Infected body cell (e.g. airway lining)</text>
+<circle cx="360" cy="150" r="44" fill="var(--kc)" stroke="var(--kcs)" stroke-width="2"/>
+<path d="M316 150h-10M306 141v18M306 141h-6M306 159h-6" stroke="var(--kcs)" stroke-width="3" fill="none"/>
+<text x="360" y="146" text-anchor="middle" class="t">Cytotoxic</text><text x="360" y="164" text-anchor="middle" class="t">T cell</text>
+<circle cx="472" cy="58" r="32" fill="var(--tc)" stroke="var(--tcs)" stroke-width="2"/>
+<text x="472" y="63" text-anchor="middle" class="t">Helper T</text>
+<path d="M446 78L398 118" class="ar" marker-end="url(#m2)"/>
+<text x="436" y="112" class="sm">helps activate</text>
+<path d="M408 170H530" class="ar" marker-end="url(#m2)"/>
+<text x="468" y="162" text-anchor="middle" class="sm">kills</text>
+<circle cx="615" cy="160" r="48" fill="var(--pale)" stroke="var(--pink)" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="var(--pale)" stroke="var(--pink)" stroke-width="1.5"><circle cx="572" cy="122" r="10"/><circle cx="660" cy="120" r="8"/><circle cx="662" cy="204" r="9"/><circle cx="576" cy="204" r="7"/></g>
+<g fill="var(--kcs)"><circle cx="548" cy="150" r="3"/><circle cx="556" cy="176" r="3"/><circle cx="545" cy="192" r="3"/></g>
+<text x="615" y="165" text-anchor="middle" class="t">Dies</text>
+<text x="615" y="242" text-anchor="middle" class="sm">1st: triggers apoptosis</text>
+<text x="615" y="260" text-anchor="middle" class="sm">2nd: secretes enzymes</text>
+<g class="b"><circle cx="150" cy="72" r="11"/><text x="150" y="76.5">1</text><circle cx="252" cy="182" r="11"/><text x="252" y="186.5">2</text><circle cx="312" cy="208" r="11"/><text x="312" y="212.5">3</text><circle cx="468" cy="196" r="11"/><text x="468" y="200.5">4</text></g>
+</svg></div>
+<figcaption><ol>
+<li>Inside the infected cell, host ribosomes make viral proteins.</li>
+<li>Fragments of those proteins go up on MHC I. Almost every body cell has MHC I.</li>
+<li>A cytotoxic T cell whose TCR matches the non-self peptide binds. Helper T cells help activate it.</li>
+<li>The CTL kills the cell: first by triggering apoptosis, then by secreting destructive enzymes if that fails.</li>
+</ol><p>The same check catches cancer cells (mutated tumour proteins on MHC I) and transplanted cells with a different MHC I allele, which is why grafts get rejected.</p></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Adaptive immunity</div>
+<h3>3. V(D)J recombination: one unique receptor per cell</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 255" role="img" aria-label="Germline DNA has many V, D and J segments; a developing B cell randomly keeps one of each, joined together, which codes the variable tip of its antibody.">
+<defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="20" y="28" class="t">Germline DNA (every cell): many V, D and J segments</text>
+<line x1="20" y1="60" x2="700" y2="60" stroke="var(--mute)" stroke-width="2"/>
+<g fill="var(--vio)"><rect x="20" y="47" width="50" height="26" rx="4" opacity=".35"/><rect x="80" y="47" width="50" height="26" rx="4" opacity=".35"/><rect x="140" y="47" width="50" height="26" rx="4"/><rect x="200" y="47" width="50" height="26" rx="4" opacity=".35"/></g>
+<g fill="var(--pink)"><rect x="290" y="47" width="30" height="26" rx="4" opacity=".35"/><rect x="328" y="47" width="30" height="26" rx="4"/><rect x="366" y="47" width="30" height="26" rx="4" opacity=".35"/></g>
+<g fill="var(--ag)"><rect x="440" y="47" width="30" height="26" rx="4"/><rect x="476" y="47" width="30" height="26" rx="4" opacity=".35"/><rect x="512" y="47" width="30" height="26" rx="4" opacity=".35"/></g>
+<rect x="600" y="47" width="90" height="26" rx="4" fill="var(--mute)"/>
+<g class="seg"><text x="45" y="65">V1</text><text x="105" y="65">V2</text><text x="165" y="65">V3</text><text x="225" y="65">V4</text><text x="305" y="65">D1</text><text x="343" y="65">D2</text><text x="381" y="65">D3</text><text x="645" y="65">C</text></g>
+<g class="seg" style="fill:#1d1830"><text x="455" y="65">J1</text><text x="491" y="65">J2</text><text x="527" y="65">J3</text></g>
+<path d="M360 84V126" class="ar" marker-end="url(#m3)"/>
+<text x="372" y="110" class="sm">random cut and rejoin</text>
+<text x="20" y="150" class="t">One B cell after rearrangement</text>
+<line x1="150" y1="175" x2="460" y2="175" stroke="var(--mute)" stroke-width="2"/>
+<rect x="160" y="162" width="50" height="26" rx="4" fill="var(--vio)"/><rect x="210" y="162" width="30" height="26" rx="4" fill="var(--pink)"/><rect x="240" y="162" width="30" height="26" rx="4" fill="var(--ag)"/><rect x="360" y="162" width="90" height="26" rx="4" fill="var(--mute)"/>
+<g class="seg"><text x="185" y="180">V3</text><text x="225" y="180">D2</text><text x="405" y="180">C</text></g><text x="255" y="180" class="seg" style="fill:#1d1830">J1</text>
+<path d="M160 196v8h110v-8" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
+<text x="215" y="224" text-anchor="middle" class="sm">codes the variable region</text>
+<path d="M470 175H560" class="ar" marker-end="url(#m3)"/>
+<text x="515" y="198" text-anchor="middle" class="sm">transcribe + translate</text>
+<path d="M640 225V178M640 178L610 136M640 178L670 136" stroke="var(--bcs)" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M610 136L596 116M670 136L684 116" stroke="var(--vio)" stroke-width="10" stroke-linecap="round"/>
+<text x="692" y="112" class="sm">unique tip</text>
+<text x="640" y="246" text-anchor="middle" class="t">This cell's antibody</text>
+<g class="b"><circle cx="165" cy="94" r="11"/><text x="165" y="98.5">1</text><circle cx="345" cy="104" r="11"/><text x="345" y="108.5">2</text><circle cx="300" cy="206" r="11"/><text x="300" y="210.5">3</text><circle cx="710" cy="160" r="11"/><text x="710" y="164.5">4</text></g>
+</svg></div>
+<figcaption><ol>
+<li>Every cell inherits DNA with many V, D and J segments for the receptor gene.</li>
+<li>In a developing B or T cell, one V, one D and one J are picked at random and joined; the DNA between them is cut out.</li>
+<li>The joined V-D-J codes the receptor's variable region.</li>
+<li>Every B or T cell picks a different combination, so each makes a unique receptor (antibody or TCR). Because DNA was cut out, these cells no longer have a complete genome.</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Adaptive immunity and vaccines</div>
+<h3>4. Clonal selection: specificity and memory</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 290" role="img" aria-label="Out of a diverse pool of lymphocytes, the antigen binds the one with the matching receptor; it divides into a clone that becomes effector cells and long-lived memory cells.">
+<defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<text x="20" y="28" class="t">Diverse pool</text><text x="20" y="46" class="sm">each cell has a different receptor</text>
+<g fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"><circle cx="50" cy="90" r="22"/><circle cx="130" cy="90" r="22"/><circle cx="50" cy="165" r="22"/><circle cx="130" cy="165" r="22" stroke-width="3.5"/><circle cx="50" cy="240" r="22"/><circle cx="130" cy="240" r="22"/></g>
+<rect x="68" y="84" width="12" height="12" rx="2" fill="var(--tcs)"/><polygon points="148,96 160,96 154,84" fill="var(--ag)"/><circle cx="74" cy="165" r="6" fill="var(--kcs)"/><rect x="148" y="159" width="12" height="12" rx="2" fill="var(--pink)"/><polygon points="68,246 80,246 74,234" fill="var(--vio)"/><circle cx="154" cy="240" r="6" fill="var(--mute)"/>
+<use href="#vir" x="166" y="148" width="34" height="34"/>
+<path d="M210 165H296" class="ar" marker-end="url(#m4)"/>
+<text x="253" y="190" text-anchor="middle" class="sm">mitosis</text>
+<g fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"><circle cx="370" cy="165" r="18"/><circle cx="410" cy="165" r="18"/><circle cx="330" cy="165" r="18"/><circle cx="390" cy="131" r="18"/><circle cx="350" cy="131" r="18"/><circle cx="390" cy="199" r="18"/><circle cx="350" cy="199" r="18"/></g>
+<g fill="var(--pink)"><circle cx="382" cy="153" r="4"/><circle cx="422" cy="153" r="4"/><circle cx="342" cy="153" r="4"/><circle cx="402" cy="119" r="4"/><circle cx="362" cy="119" r="4"/><circle cx="402" cy="187" r="4"/><circle cx="362" cy="187" r="4"/></g>
+<text x="370" y="246" text-anchor="middle" class="t">Clone: same receptor</text>
+<path d="M432 148L512 102" class="ar" marker-end="url(#m4)"/>
+<path d="M432 182L512 228" class="ar" marker-end="url(#m4)"/>
+<ellipse cx="562" cy="88" rx="36" ry="27" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2"/>
+<use href="#ab" x="608" y="58" width="20" height="24" transform="rotate(70 618 70)"/>
+<use href="#ab" x="608" y="94" width="20" height="24" transform="rotate(110 618 106)"/>
+<text x="580" y="140" text-anchor="middle" class="t">Effector cells: fight now</text>
+<g fill="var(--paleV)" stroke="var(--vio)" stroke-width="2.5" stroke-dasharray="5 3"><circle cx="548" cy="236" r="22"/><circle cx="588" cy="250" r="18"/></g>
+<text x="626" y="238" class="t">Memory cells:</text><text x="626" y="256" class="t">last for decades</text>
+<g class="b"><circle cx="183" cy="128" r="11"/><text x="183" y="132.5">1</text><circle cx="253" cy="146" r="11"/><text x="253" y="150.5">2</text><circle cx="462" cy="112" r="11"/><text x="462" y="116.5">3</text><circle cx="462" cy="220" r="11"/><text x="462" y="224.5">4</text></g>
+</svg></div>
+<figcaption><ol>
+<li>The antigen binds only the B or T cell whose receptor fits it (the highest affinity wins).</li>
+<li>That cell is selected and divides by mitosis into a clone with identical receptors.</li>
+<li>Some clones become effector cells that act now: plasma cells, active helper and cytotoxic T cells.</li>
+<li>Others become long-lived memory cells. A vaccine does steps 1–4 without the disease.</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Adaptive immunity and vaccines</div>
+<h3>5. Primary vs secondary response</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 260" role="img" aria-label="Antibody level over time: a slow, small rise after the first exposure or vaccine, then a fast, much larger rise after the second exposure.">
+<line x1="70" y1="210" x2="740" y2="210" stroke="var(--ink)" stroke-width="1.5"/><line x1="70" y1="210" x2="70" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+<text x="30" y="120" text-anchor="middle" class="sm" transform="rotate(-90 30 120)">Antibody level</text>
+<text x="740" y="234" text-anchor="end" class="sm">Time</text>
+<path d="M90 210V40M430 210V40" stroke="var(--mute)" stroke-dasharray="5 4"/>
+<text x="96" y="46" class="t">1st exposure or vaccine</text><text x="436" y="46" class="t">2nd exposure</text>
+<path d="M90 206C150 206 180 160 220 158S290 196 360 200L430 200" stroke="var(--vio)" stroke-width="3.5" fill="none"/>
+<path d="M430 200C452 200 466 62 500 56S610 92 735 132" stroke="var(--pink)" stroke-width="3.5" fill="none"/>
+<text x="225" y="146" text-anchor="middle" class="sm">primary: slow (1–2 weeks), weak</text>
+<text x="600" y="168" text-anchor="middle" class="sm">secondary: fast and much stronger</text>
+<text x="200" y="234" text-anchor="middle" class="sm">memory cells form here</text>
+</svg></div>
+<figcaption><p>The first time, clonal selection has to start from a few matching cells, so it takes 1–2 weeks. Afterwards the expanded memory cells answer at once and more strongly. A vaccine supplies the first exposure so the real infection meets the second curve.</p></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Viruses</div>
+<h3>6. Influenza life cycle inside a host cell</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 360" role="img" aria-label="Flu enters by endocytosis, its RNA is copied and transcribed in the nucleus, mRNA is translated on free and ER ribosomes, proteins pass through the ER and Golgi, and new viruses bud from the plasma membrane.">
+<defs><marker id="m6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="20" y="50" width="720" height="290" rx="36" fill="var(--pale)" stroke="var(--pink)" stroke-width="2"/>
+<use href="#vir" x="92" y="8" width="40" height="40"/>
+<path d="M114 52L124 76" class="ar" marker-end="url(#m6)"/>
+<circle cx="132" cy="104" r="22" fill="var(--bg)" stroke="var(--vio)" stroke-dasharray="4 3"/>
+<use href="#vir" x="118" y="90" width="28" height="28"/>
+<ellipse cx="210" cy="225" rx="120" ry="80" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/>
+<path d="M150 118L178 152" class="ar" marker-end="url(#m6)"/>
+<text x="210" y="182" text-anchor="middle" class="sm">RdRp copies genome</text><text x="210" y="198" text-anchor="middle" class="sm">and makes mRNA</text>
+<g stroke="var(--pink)" stroke-width="3" fill="none"><path d="M150 220q5-6 10 0t10 0t10 0"/><path d="M190 214q5-6 10 0t10 0t10 0"/><path d="M230 220q5-6 10 0t10 0t10 0"/><path d="M160 244q5-6 10 0t10 0t10 0"/><path d="M200 240q5-6 10 0t10 0t10 0"/><path d="M240 246q5-6 10 0t10 0t10 0"/><path d="M175 266q5-6 10 0t10 0t10 0"/><path d="M220 266q5-6 10 0t10 0t10 0"/></g>
+<text x="210" y="292" text-anchor="middle" class="t">Nucleus</text>
+<path d="M322 192L396 140" class="ar" marker-end="url(#m6)"/>
+<path d="M330 238H392" class="ar" marker-end="url(#m6)"/>
+<g fill="var(--vio)"><ellipse cx="420" cy="120" rx="10" ry="7"/><ellipse cx="452" cy="138" rx="10" ry="7"/><ellipse cx="484" cy="116" rx="10" ry="7"/></g>
+<text x="452" y="96" text-anchor="middle" class="sm">Free ribosomes</text>
+<g stroke="var(--vio)" stroke-width="3" fill="none"><path d="M400 222q20-12 40 0t40 0t40 0"/><path d="M400 246q20-12 40 0t40 0t40 0"/><path d="M400 270q20-12 40 0t40 0t40 0"/></g>
+<g fill="var(--vio)"><circle cx="410" cy="214" r="3"/><circle cx="450" cy="226" r="3"/><circle cx="490" cy="214" r="3"/><circle cx="410" cy="238" r="3"/><circle cx="450" cy="250" r="3"/><circle cx="490" cy="238" r="3"/><circle cx="410" cy="262" r="3"/><circle cx="450" cy="274" r="3"/><circle cx="490" cy="262" r="3"/></g>
+<text x="460" y="304" text-anchor="middle" class="sm">Rough ER</text>
+<path d="M528 246H572" class="ar" marker-end="url(#m6)"/>
+<g stroke="var(--vio)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M588 226q26-12 52 0"/><path d="M584 242q30-12 60 0"/><path d="M588 258q26-12 52 0"/><path d="M592 274q22-10 44 0"/></g>
+<text x="614" y="304" text-anchor="middle" class="sm">Golgi</text>
+<path d="M614 214V82" class="ar" marker-end="url(#m6)"/>
+<path d="M500 108L590 70" class="ar" marker-end="url(#m6)"/>
+<g stroke="var(--pink)" stroke-width="2.5"><path d="M566 50v-8M584 50v-8M602 50v-8"/></g>
+<circle cx="666" cy="40" r="22" fill="var(--pale)" stroke="var(--pink)" stroke-width="2"/>
+<circle cx="666" cy="40" r="10" fill="var(--pink)"/>
+<g stroke="var(--pink)" stroke-width="2.5"><path d="M650 24l-5-5M682 24l5-5M666 18v-7"/></g>
+<g class="b"><circle cx="70" cy="30" r="11"/><text x="70" y="34.5">1</text><circle cx="192" cy="122" r="11"/><text x="192" y="126.5">2</text><circle cx="98" cy="176" r="11"/><text x="98" y="180.5">3</text><circle cx="352" cy="160" r="11"/><text x="352" y="164.5">4</text><circle cx="550" cy="224" r="11"/><text x="550" y="228.5">5</text><circle cx="636" cy="112" r="11"/><text x="636" y="116.5">6</text><circle cx="712" cy="40" r="11"/><text x="712" y="44.5">7</text></g>
+</svg></div>
+<figcaption><ol>
+<li>Flu binds proteins on the cell surface and is taken in by endocytosis.</li>
+<li>It releases its 8 RNA genome segments, which travel to the nucleus.</li>
+<li>In the nucleus, RNA-dependent RNA polymerase (RdRp) copies the genome and transcribes it into mRNA.</li>
+<li>mRNA is exported and translated by free ribosomes (internal proteins) and rough-ER ribosomes (membrane proteins).</li>
+<li>Membrane proteins are modified in the ER and Golgi.</li>
+<li>All viral parts travel to the plasma membrane, where the envelope proteins sit, and assemble.</li>
+<li>New viruses bud off, wrapping themselves in host membrane: the envelope.</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Viruses</div>
+<h3>7. Antigenic drift vs antigenic shift</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 290" role="img" aria-label="Drift: point mutations slowly change spike proteins until antibodies no longer fit. Shift: two flu viruses infect one cell and swap whole segments, making a hybrid.">
+<defs><marker id="m7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="380" y1="16" x2="380" y2="276" stroke="var(--line)" stroke-width="2"/>
+<text x="20" y="28" class="t">Antigenic drift</text><text x="20" y="46" class="sm">point mutations, little by little</text>
+<use href="#vir" x="40" y="100" width="60" height="60"/><use href="#virD1" x="160" y="100" width="60" height="60"/><use href="#virD3" x="280" y="100" width="60" height="60"/>
+<path d="M104 130H152" class="ar" marker-end="url(#m7)"/><path d="M224 130H272" class="ar" marker-end="url(#m7)"/>
+<text x="128" y="118" text-anchor="middle" class="sm">mutate</text><text x="248" y="118" text-anchor="middle" class="sm">mutate</text>
+<use href="#ab" x="60" y="164" width="20" height="24"/><use href="#ab" x="300" y="170" width="20" height="24"/>
+<text x="330" y="186" style="fill:var(--pink);font-weight:700;font-size:20px">✗</text>
+<text x="70" y="214" text-anchor="middle" class="sm">antibody fits</text><text x="310" y="214" text-anchor="middle" class="sm">no longer fits</text>
+<text x="190" y="256" text-anchor="middle" class="t">so the flu vaccine is updated every year</text>
+<text x="400" y="28" class="t">Antigenic shift</text><text x="400" y="46" class="sm">reassortment of whole genome segments</text>
+<circle cx="440" cy="105" r="30" fill="var(--pale)" stroke="var(--vio)" stroke-width="2"/>
+<g fill="var(--vio)"><rect x="424" y="88" width="6" height="14"/><rect x="434" y="88" width="6" height="14"/><rect x="444" y="88" width="6" height="14"/><rect x="454" y="88" width="6" height="14"/><rect x="424" y="106" width="6" height="14"/><rect x="434" y="106" width="6" height="14"/><rect x="444" y="106" width="6" height="14"/><rect x="454" y="106" width="6" height="14"/></g>
+<text x="440" y="154" text-anchor="middle" class="sm">human flu</text>
+<circle cx="440" cy="215" r="30" fill="var(--pale)" stroke="var(--ag)" stroke-width="2"/>
+<g fill="var(--ag)"><rect x="424" y="198" width="6" height="14"/><rect x="434" y="198" width="6" height="14"/><rect x="444" y="198" width="6" height="14"/><rect x="454" y="198" width="6" height="14"/><rect x="424" y="216" width="6" height="14"/><rect x="434" y="216" width="6" height="14"/><rect x="444" y="216" width="6" height="14"/><rect x="454" y="216" width="6" height="14"/></g>
+<text x="440" y="264" text-anchor="middle" class="sm">pig or bird flu</text>
+<rect x="520" y="90" width="120" height="140" rx="20" fill="var(--paleV)" stroke="var(--mute)" stroke-dasharray="5 4"/>
+<text x="580" y="152" text-anchor="middle" class="sm">both infect</text><text x="580" y="170" text-anchor="middle" class="sm">one cell</text>
+<path d="M472 112L516 136" class="ar" marker-end="url(#m7)"/><path d="M472 208L516 186" class="ar" marker-end="url(#m7)"/><path d="M644 160H664" class="ar" marker-end="url(#m7)"/>
+<circle cx="704" cy="160" r="34" fill="var(--pale)" stroke="var(--pink)" stroke-width="2.5"/>
+<g fill="var(--vio)"><rect x="686" y="143" width="6" height="14"/><rect x="706" y="143" width="6" height="14"/><rect x="696" y="161" width="6" height="14"/><rect x="716" y="161" width="6" height="14"/><rect x="686" y="161" width="6" height="14"/></g>
+<g fill="var(--ag)"><rect x="696" y="143" width="6" height="14"/><rect x="716" y="143" width="6" height="14"/><rect x="706" y="161" width="6" height="14"/></g>
+<text x="704" y="214" text-anchor="middle" class="t">hybrid virus</text><text x="704" y="232" text-anchor="middle" class="sm">new combination</text>
+</svg></div>
+<figcaption><ol>
+<li><b>Drift:</b> each replication can add point mutations (flu can't proofread). Spike proteins change bit by bit until antibodies from past infections or vaccines no longer fit.</li>
+<li><b>Shift:</b> two different flu viruses infect the same cell, often in a pig or bird. New viruses package a mix of whole segments from both (reassortment), so only segmented viruses can do it.</li>
+<li>The hybrid can carry surface proteins that no human has immunity to. If it spills over into humans, it can cause a pandemic (2009 swine flu).</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Vaccines</div>
+<h3>8. How an mRNA vaccine works</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 320" role="img" aria-label="A lipid nanoparticle delivers mRNA into a cell; ribosomes in the cytoplasm make spike protein, which the cell displays; B and T cells respond and leave memory cells. The mRNA never enters the nucleus.">
+<defs><marker id="m8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="20" y="20" width="44" height="26" rx="4" fill="var(--vio)"/><rect x="64" y="20" width="200" height="26" fill="var(--pink)"/><rect x="264" y="20" width="70" height="26" rx="4" fill="var(--ag)"/>
+<g class="seg"><text x="42" y="38">cap</text><text x="164" y="38">spike protein code</text></g><text x="299" y="38" class="seg" style="fill:#1d1830">AAAA</text>
+<text x="346" y="38" class="t">the vaccine's mRNA</text>
+<g fill="var(--vio)"><circle cx="110" cy="141" r="5"/><circle cx="131" cy="146" r="5"/><circle cx="147" cy="161" r="5"/><circle cx="153" cy="182" r="5"/><circle cx="148" cy="204" r="5"/><circle cx="133" cy="220" r="5"/><circle cx="111" cy="226" r="5"/><circle cx="90" cy="221" r="5"/><circle cx="74" cy="206" r="5"/><circle cx="67" cy="185" r="5"/><circle cx="72" cy="163" r="5"/><circle cx="88" cy="147" r="5"/></g>
+<path d="M84 184q7-10 14 0t14 0t14 0" stroke="var(--pink)" stroke-width="3" fill="none"/>
+<text x="92" y="258" text-anchor="middle" class="t">Lipid nanoparticle</text><text x="92" y="276" text-anchor="middle" class="sm">+ salts, acids, sucrose</text>
+<rect x="170" y="80" width="330" height="215" rx="28" fill="var(--pale)" stroke="var(--pink)" stroke-width="2"/>
+<path d="M162 184H200" class="ar" marker-end="url(#m8)"/>
+<path d="M210 150q8-10 16 0t16 0t16 0t16 0t16 0t16 0" stroke="var(--pink)" stroke-width="3" fill="none"/>
+<ellipse cx="290" cy="146" rx="13" ry="9" fill="var(--vio)" opacity=".55"/><ellipse cx="290" cy="160" rx="17" ry="10" fill="var(--vio)" opacity=".85"/>
+<path d="M300 140q10-14 24-16t22-14" stroke="var(--pink)" stroke-width="5" stroke-linecap="round" fill="none"/>
+<text x="290" y="194" text-anchor="middle" class="sm">ribosome</text>
+<ellipse cx="410" cy="242" rx="62" ry="36" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/>
+<text x="410" y="238" text-anchor="middle" class="sm">Nucleus</text><text x="410" y="255" text-anchor="middle" class="sm">(mRNA stays out)</text>
+<g stroke="var(--pink)" stroke-width="3"><path d="M500 116h14M500 156h14M500 196h14"/></g><g fill="var(--pink)"><circle cx="519" cy="116" r="6"/><circle cx="519" cy="156" r="6"/><circle cx="519" cy="196" r="6"/></g>
+<text x="440" y="122" text-anchor="middle" class="sm">spike shown</text><text x="440" y="139" text-anchor="middle" class="sm">on the surface</text>
+<circle cx="608" cy="110" r="30" fill="var(--bc)" stroke="var(--bcs)" stroke-width="2"/><text x="608" y="115" text-anchor="middle" class="t">B cell</text>
+<circle cx="608" cy="222" r="30" fill="var(--tc)" stroke="var(--tcs)" stroke-width="2"/><text x="608" y="227" text-anchor="middle" class="t">T cell</text>
+<path d="M532 146L574 122" class="ar" marker-end="url(#m8)"/><path d="M532 170L574 204" class="ar" marker-end="url(#m8)"/>
+<path d="M640 120L674 148" class="ar" marker-end="url(#m8)"/><path d="M640 212L674 184" class="ar" marker-end="url(#m8)"/>
+<g fill="var(--paleV)" stroke="var(--vio)" stroke-width="2.5" stroke-dasharray="5 3"><circle cx="700" cy="160" r="20"/><circle cx="730" cy="178" r="14"/></g>
+<text x="704" y="282" text-anchor="middle" class="t">memory cells</text>
+<path d="M704 268V206" stroke="var(--mute)" stroke-dasharray="3 3"/>
+<g class="b"><circle cx="182" cy="168" r="11"/><text x="182" y="172.5">1</text><circle cx="262" cy="122" r="11"/><text x="262" y="126.5">2</text><circle cx="540" cy="86" r="11"/><text x="540" y="90.5">3</text><circle cx="560" cy="164" r="11"/><text x="560" y="168.5">4</text><circle cx="700" cy="122" r="11"/><text x="700" y="126.5">5</text></g>
+</svg></div>
+<figcaption><ol>
+<li>The lipid nanoparticle protects the fragile mRNA in the blood, then fuses with a cell's plasma membrane and releases it into the cytoplasm.</li>
+<li>The cell's own ribosomes read the 5′ cap and poly-A tail and translate the code into spike protein. The mRNA never enters the nucleus.</li>
+<li>The cell displays the spike antigen to the immune system.</li>
+<li>Matching B and T cells are selected and activated (clonal selection), with no infection.</li>
+<li>Memory B and T cells remain, ready for a fast secondary response to the real virus.</li>
+</ol></figcaption>
+</figure>
+
+<figure class="pf">
+<div class="topicTag">Disease spread and vaccines</div>
+<h3>9. Herd immunity breaks the chain</h3>
+<div class="scroll"><svg class="dg" viewBox="0 0 760 270" role="img" aria-label="With nobody immune, each case infects two and cases double. With most people immune, transmission is blocked and the unprotected baby and elderly person stay safe.">
+<defs><marker id="m9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<line x1="380" y1="16" x2="380" y2="220" stroke="var(--line)" stroke-width="2"/>
+<text x="20" y="28" class="t">Nobody immune</text><text x="20" y="46" class="sm">R₀ = 2: cases double each round</text>
+<g fill="var(--pink)"><circle cx="50" cy="140" r="14"/><circle cx="150" cy="90" r="14"/><circle cx="150" cy="190" r="14"/><circle cx="250" cy="66" r="14"/><circle cx="250" cy="116" r="14"/><circle cx="250" cy="164" r="14"/><circle cx="250" cy="214" r="14"/><circle cx="330" cy="54" r="9"/><circle cx="330" cy="80" r="9"/><circle cx="330" cy="104" r="9"/><circle cx="330" cy="128" r="9"/><circle cx="330" cy="152" r="9"/><circle cx="330" cy="176" r="9"/><circle cx="330" cy="200" r="9"/><circle cx="330" cy="224" r="9"/></g>
+<path d="M63 134L134 98" class="ar" marker-end="url(#m9)"/><path d="M63 146L134 182" class="ar" marker-end="url(#m9)"/><path d="M164 86L234 70" class="ar" marker-end="url(#m9)"/><path d="M164 94L234 112" class="ar" marker-end="url(#m9)"/><path d="M164 186L234 168" class="ar" marker-end="url(#m9)"/><path d="M164 194L234 210" class="ar" marker-end="url(#m9)"/>
+<text x="400" y="28" class="t">Most people immune</text><text x="400" y="46" class="sm">the chain breaks</text>
+<circle cx="430" cy="140" r="14" fill="var(--pink)"/>
+<g fill="var(--vio)"><circle cx="530" cy="70" r="14"/><circle cx="530" cy="140" r="14"/><circle cx="530" cy="210" r="14"/><circle cx="700" cy="66" r="14"/><circle cx="700" cy="214" r="14"/><circle cx="700" cy="140" r="14"/></g>
+<g fill="none" stroke="var(--vio)" stroke-width="2.5"><circle cx="620" cy="105" r="14"/><circle cx="620" cy="175" r="14"/></g>
+<text x="642" y="110" class="sm">baby</text><text x="642" y="180" class="sm">elderly</text>
+<path d="M443 133L508 84M444 140H508M443 147L508 196" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M505 77L515 91M514 132V148M515 189L505 203" stroke="var(--pink)" stroke-width="3"/>
+<g transform="translate(20 252)"><circle cx="0" cy="0" r="7" fill="var(--pink)"/><text x="12" y="5" class="sm">infected</text><circle cx="100" cy="0" r="7" fill="var(--vio)"/><text x="112" y="5" class="sm">immune (vaccinated)</text><circle cx="270" cy="0" r="7" fill="none" stroke="var(--vio)" stroke-width="2.5"/><text x="282" y="5" class="sm">susceptible, can't be vaccinated</text></g>
+</svg></div>
+<figcaption><p>When enough people are immune, an infected person mostly meets immune people, so transmission stops before it reaches babies, the elderly or immunocompromised people. The share needed is V<sub>c</sub> = (1 − 1/R₀)/E. The higher R₀, the more coverage it takes.</p></figcaption>
+</figure>
+</div></section>
 
 <section class="band" id="notes"><div class="wrap">
 <h2>Study sheet</h2>
