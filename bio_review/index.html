@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infectious Disease Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday study: clear, friendly, exam-focused
+   IDEA a stained histology slide: hematoxylin violet and eosin pink on white
+   PICTURE one large flip flashcard up top; a live SIR epidemic chart in the R0 lab
+   COLOUR white ground, hematoxylin #3d2c7a dominant, eosin #d6336c accent, pale pink fields
+   TYPE Outfit display + Source Sans 3 text
+   LAYOUT violet header band with card on it; then notes, lab, quiz bands; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#130f20);--ink:light-dark(#1d1830,#ece8f6);--mute:light-dark(#5d5674,#a9a1c2);--vio:light-dark(#3d2c7a,#b9a8f5);--vioBg:light-dark(#3d2c7a,#241a4a);--pink:light-dark(#d6336c,#ff7aa6);--pale:light-dark(#fbe7ee,#2a1830);--paleV:light-dark(#efeaff,#1d1636);--line:light-dark(#e2dcef,#352d52);--card:light-dark(#ffffff,#1b1530);--ok:light-dark(#1d7a4d,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+h3{font-size:21px;margin:26px 0 8px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--vioBg);color:#fff}
+.top p{color:#dcd4fb;margin:8px 0 0;max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px)}
+nav a{flex:none;padding:14px 12px;color:var(--vio);font-weight:700;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--pink)}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+button,select{font:inherit;font-size:16px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid var(--vio);background:transparent;color:var(--vio);font-weight:700;cursor:pointer}
+.btn:hover{background:var(--paleV)}
+.btn.fill{background:var(--pink);border-color:var(--pink);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.opt:focus-visible,input:focus-visible,.fc:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.top .btn{border-color:#cfc4ff;color:#fff}.top .btn:hover{background:#ffffff1f}
+/* flashcards */
+.deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:28px;margin-top:26px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid #cfc4ff;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:var(--vioBg)}
+:root[data-theme=dark] .chip[aria-pressed=true]{color:#241a4a}
+.scene{perspective:1400px}
+.fc{position:relative;height:clamp(260px,34vw,330px);cursor:pointer;transform-style:preserve-3d;transition:transform .5s;border-radius:18px}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 10px 30px #0004}
+.front{background:#fff;color:#1d1830}
+.back{background:#fbe7ee;color:#1d1830;transform:rotateY(180deg)}
+.face .tag{font-size:14px;font-weight:700;color:#d6336c}
+.face .q{font-family:Outfit,sans-serif;font-weight:700;font-size:clamp(22px,2.8vw,31px);line-height:1.15}
+.face .a{font-size:clamp(17px,1.8vw,19px);line-height:1.45}
+.face .hint{font-size:14px;color:#6b6386;margin-top:auto}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.count{font-weight:700;color:#dcd4fb;margin-left:auto}
+.side{display:grid;gap:14px}
+.meter{background:#ffffff26;border-radius:99px;height:12px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+.side small{color:#dcd4fb;font-size:14px}
+.big{font-family:Outfit,sans-serif;font-size:44px;font-weight:800;line-height:1}
+/* notes */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.tabs .btn[aria-selected=true]{background:var(--vio);color:var(--bg)}
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.notes ul{margin:0;padding-left:20px}.notes li{margin:5px 0}
+.full{grid-column:1/-1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Outfit,sans-serif;color:var(--vio);background:var(--paleV)}
+td:first-child{font-weight:700}
+.flow{list-style:none;padding:0!important;counter-reset:s;display:grid;gap:8px}
+.flow li{counter-increment:s;position:relative;padding:8px 12px 8px 48px!important;margin:0!important;background:var(--paleV);border-radius:10px}
+.flow li::before{content:counter(s);position:absolute;left:10px;top:7px;width:28px;height:28px;border-radius:50%;background:var(--vio);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:14px}
+.warn{background:var(--pale);border-radius:12px;padding:14px 18px;margin-top:18px}
+.warn b{color:var(--pink)}
+.eq{font-family:Outfit,sans-serif;font-size:24px;font-weight:700;color:var(--vio);background:var(--paleV);border-radius:12px;padding:12px 18px;display:inline-block;margin:6px 0}
+.sir{width:100%;max-width:560px;height:auto;display:block;margin:8px 0}
+/* lab */
+.labBand{background:var(--paleV)}
+.lab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;font-weight:700}
+.field output{color:var(--pink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--pink);height:32px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets .btn{min-height:40px;padding:6px 12px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-bottom:12px}
+.stat b{display:block;font-family:Outfit,sans-serif;font-size:clamp(26px,3vw,34px);line-height:1.1;white-space:nowrap}
+.stat span{font-size:14px;color:var(--mute)}
+.fig{position:relative;min-height:320px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:14px "Source Sans 3",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.verdict{margin:10px 0 0;font-weight:600}
+/* quiz */
+.qs{display:grid;gap:18px;margin-top:18px;max-width:860px}
+.qq{border:1px solid var(--line);border-radius:14px;padding:18px}
+.qq h4{margin:0 0 10px;font-size:17.5px;font-weight:700}
+.qq h4 span{color:var(--pink);margin-right:6px}
+.opt{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+.opt:hover{border-color:var(--vio)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--pink);background:var(--pale)}
+.why{margin:8px 0 0;color:var(--mute)}
+.score{position:sticky;top:56px;z-index:2;display:inline-block;background:var(--vio);color:var(--bg);font-weight:700;padding:6px 14px;border-radius:99px}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:800px){.deck,.lab,.notes{grid-template-columns:minmax(0,1fr)}.side{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700;color:var(--vio)}.side{grid-template-columns:1fr}.count{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.fc{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top" id="cards">
+<div class="wrap">
+<h1>Infectious disease: unit review</h1>
+<p>Adaptive immunity, viruses, disease spread and vaccines, from the four Biological Principles readings. Tap a card to flip it.</p>
+<div class="deck">
+<div>
+<div class="chips" id="chips" role="group" aria-label="Topic"></div>
+<div class="scene" style="margin-top:16px">
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card">
+<div class="face front"><div class="tag" id="fTag"></div><div class="q" id="fQ"></div><div class="hint">Tap or press space to see the answer</div></div>
+<div class="face back"><div class="tag" id="bTag"></div><div class="a" id="bA"></div></div>
+</div>
+</div>
+<div class="ctrl">
+<button class="btn" id="prev">Previous</button>
+<button class="btn fill" id="got">Got it</button>
+<button class="btn" id="again">Study again</button>
+<button class="btn" id="shuf">Shuffle</button>
+<span class="count" id="count"></span>
+</div>
+</div>
+<div class="side">
+<div><div class="big" id="pct">0%</div><small>of this deck marked “got it”</small><div class="meter" style="margin-top:8px"><i id="bar"></i></div></div>
+<div><small>Cards marked “study again” come back sooner in the deck. Arrow keys move, space flips.</small></div>
+<button class="btn" id="reset">Reset progress</button>
+</div>
+</div>
+</div>
+</header>
+<nav><div class="wrap"><a href="#cards">Flashcards</a><a href="#notes">Study sheet</a><a href="#lab">R₀ and herd immunity lab</a><a href="#quiz">Practice quiz</a></div></nav>
+
+<section class="band" id="notes"><div class="wrap">
+<h2>Study sheet</h2>
+<p class="lede">Each reading boiled down to what its learning objectives ask for.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+
+<div class="topic" data-t="immune">
+<div class="notes">
+<div>
+<h3>Innate vs adaptive</h3>
+<ul>
+<li><b>Innate</b>: every organism has it; fast and non-specific (barriers, mucus, anti-microbial chemicals).</li>
+<li><b>Adaptive</b>: only jawed vertebrates. Highly specific, takes 1–2 weeks the first time, and has <b>memory</b>: the second response is faster and stronger.</li>
+<li>Lymphocyte lineages <b>evolve within your body</b> by clonal selection. This is selection among somatic cells, not the organism evolving.</li>
+</ul>
+<h3>Two branches</h3>
+<ul>
+<li><b>Humoral</b> (noncellular): antibodies bind <i>free</i> pathogen so it can't infect cells.</li>
+<li><b>Cell-mediated</b>: cytotoxic T cells kill <i>infected</i> cells.</li>
+</ul>
+</div>
+<div>
+<h3>Antigens and receptors</h3>
+<ul>
+<li><b>Antigen</b>: a piece of a pathogen (protein, polysaccharide or lipid) that binds an antigen receptor, e.g. the SARS-CoV-2 spike or flu envelope glycoproteins.</li>
+<li>Each B or T cell carries one receptor type, so it binds one antigen.</li>
+<li><b>V(D)J recombination</b>: developing B and T cells randomly join V, D and J DNA segments to build the receptor's variable domain, so every mature lymphocyte has a unique receptor.</li>
+<li>B and T cells and their descendants therefore <b>lack a complete genome</b>. The only other such cells are red blood cells, which have no nucleus.</li>
+</ul>
+</div>
+<div class="full">
+<h3>The cast</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Cell</th><th>Branch</th><th>Job</th><th>Recognizes antigen by</th></tr></thead><tbody>
+<tr><td>APCs (macrophages, dendritic cells, B cells)</td><td>Starts both</td><td>Phagocytose the pathogen, chop it into fragments, display them on MHC II</td><td>Engulfing it (no specific receptor needed for macrophages and dendritic cells)</td></tr>
+<tr><td>Helper T cell</td><td>Both</td><td>Activates B cells; helps activate cytotoxic T cells; forms memory helper T cells</td><td>TCR binding peptide on <b>MHC II</b></td></tr>
+<tr><td>B cell → plasma cell</td><td>Humoral</td><td>Plasma cells secrete large amounts of soluble antibody; also forms memory B cells</td><td>Surface antibody (immunoglobulin) binding antigen directly</td></tr>
+<tr><td>Cytotoxic T cell (CTL)</td><td>Cell-mediated</td><td>Kills infected, cancerous or foreign-MHC cells: first triggers apoptosis, then secretes destructive enzymes if needed</td><td>TCR binding peptide on <b>MHC I</b></td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>MHC I vs MHC II</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>MHC I</th><th>MHC II</th></tr></thead><tbody>
+<tr><td>Found on</td><td>Nearly every body cell</td><td>APCs only</td></tr>
+<tr><td>Shows</td><td>Fragments of proteins the cell itself makes (viral or tumour proteins if infected or cancerous)</td><td>Fragments of pathogens the APC engulfed</td></tr>
+<tr><td>Read by</td><td>Cytotoxic T cells</td><td>Helper T cells</td></tr>
+<tr><td>Also explains</td><td>Transplant rejection: a different MHC I allele looks “non-self”</td><td>No processing + MHC II display = no adaptive response</td></tr>
+</tbody></table></div>
+<h3>TCR vs antibody</h3>
+<ul>
+<li><b>Both</b>: made by V(D)J recombination, one antigen per cell, selected by clonal selection.</li>
+<li><b>TCR</b>: always on the T cell surface; only sees processed peptide sitting on an MHC.</li>
+<li><b>Antibody</b>: on the B cell surface or secreted by plasma cells; binds antigen directly, including whole free pathogen.</li>
+</ul>
+</div>
+<div>
+<h3>Humoral response, step by step</h3>
+<ol class="flow">
+<li>APC phagocytoses the pathogen and processes it into peptides.</li>
+<li>Peptides go up on MHC II at the APC's surface.</li>
+<li>A helper T cell whose TCR matches is activated and divides (active + memory helper T).</li>
+<li>A B cell binds the same antigen with its surface antibody, takes it in, and shows the peptide on its own MHC II.</li>
+<li>The activated helper T cell recognizes that B cell and activates it.</li>
+<li>The B cell divides into plasma cells (secrete antibody) and memory B cells.</li>
+</ol>
+</div>
+<div class="full">
+<h3>Clonal selection = specificity + memory</h3>
+<p>The lymphocyte population is hugely diverse. An antigen activates only the cells whose receptors bind it; those with the <b>highest affinity</b> divide most by mitosis, making clones with identical receptors. Some clones fight now (plasma cells, active T cells); others become <b>long-lived memory cells</b> that last for decades and make the next response fast and strong.</p>
+</div>
+</div>
+</div>
+
+<div class="topic" data-t="virus" hidden>
+<div class="notes">
+<div>
+<h3>Structure</h3>
+<ul>
+<li>Every virus: a nucleic acid genome (DNA or RNA, single- or double-stranded) inside a protein <b>capsid</b>. Most biologists don't count viruses as alive.</li>
+<li><b>Enveloped</b> viruses (influenza, coronaviruses, Ebola) add a lipid bilayer <b>taken from the host cell</b> as they leave. Virus-encoded proteins sit in it: they let the virus enter the next cell and are what the immune system recognizes.</li>
+<li>All viruses use <b>host ribosomes</b> to make their proteins.</li>
+</ul>
+<h3>Influenza's genome</h3>
+<ul>
+<li>Eight separate RNA <b>segments</b> (most viruses have one piece).</li>
+<li>The genome is <b>complementary to mRNA</b>, like a DNA template strand, so it must be copied into mRNA before translation.</li>
+<li>Its <b>RNA-dependent RNA polymerase</b> does two jobs: replicates the genome and transcribes it into mRNA. Cells' RNA polymerases are DNA-dependent.</li>
+</ul>
+</div>
+<div>
+<h3>Influenza life cycle</h3>
+<ol class="flow">
+<li>Binds surface proteins on the host cell and is endocytosed.</li>
+<li>Releases its genome into the cell.</li>
+<li>Genome is replicated and transcribed in the <b>nucleus</b>.</li>
+<li>mRNA is exported and translated: free ribosomes make soluble proteins, rough-ER ribosomes make membrane proteins.</li>
+<li>Membrane proteins are modified in the ER and Golgi; everything travels to the plasma membrane.</li>
+<li>New viruses assemble and <b>bud off</b>, wrapped in host membrane.</li>
+</ol>
+</div>
+<div class="full">
+<h3>How flu changes: drift vs shift</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Antigenic drift</th><th>Antigenic shift</th></tr></thead><tbody>
+<tr><td>Cause</td><td>Point mutations pile up (short cycle, no proofreading)</td><td><b>Reassortment</b>: one cell infected by 2+ flu viruses swaps whole genome segments</td></tr>
+<tr><td>Speed and size</td><td>Gradual, constant, small changes</td><td>Sudden, rare, big change: a new combination of surface proteins</td></tr>
+<tr><td>Needs</td><td>Any virus that mutates</td><td>A <b>segmented</b> genome</td></tr>
+<tr><td>Result</td><td>Surface proteins slip past antibodies, so the flu vaccine is updated every year</td><td>Hybrid viruses; with host spillover (e.g. pig flu, 2009 “swine flu”) little existing immunity, so pandemics</td></tr>
+<tr><td>Analogy</td><td>New alleles made by mutation (<b>not</b> genetic drift)</td><td>Independent assortment + crossing over, but swaps whole segments</td></tr>
+</tbody></table></div>
+<p>Natural selection then acts on the variants: those that replicate and transmit best become more common.</p>
+</div>
+</div>
+</div>
+
+<div class="topic" data-t="spread" hidden>
+<div class="notes">
+<div>
+<h3>What counts as infectious disease</h3>
+<ul>
+<li>Disease caused by pathogenic microorganisms that can spread directly or indirectly from person to person (WHO).</li>
+<li>Environment matters: malnutrition can weaken immunity so normally harmless agents cause disease.</li>
+<li>Routes: host → host, host → environment → host, host → <b>vector</b> → host. A vector carries a pathogen between individuals of <i>another</i> species (mosquitoes).</li>
+<li><b>Epidemic</b>: a rapid rise of a disease above its normal level.</li>
+</ul>
+<h3>Simple SIR model assumptions</h3>
+<ol>
+<li>Total population N doesn't change.</li>
+<li>Infected people are infectious immediately.</li>
+<li>Every susceptible has the same exposure risk.</li>
+<li>Spread is direct (no vector).</li>
+<li>Transmission depends on density (how often people meet).</li>
+</ol>
+</div>
+<div>
+<h3>The SIR diagram</h3>
+<svg class="sir" viewBox="0 0 560 150" role="img" aria-label="S box arrow beta S I to I box arrow gamma I to R box">
+<g font-family="Outfit,sans-serif" font-weight="700">
+<rect x="10" y="40" width="110" height="70" rx="12" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/><text x="65" y="84" text-anchor="middle" font-size="30" fill="var(--vio)">S</text>
+<rect x="225" y="40" width="110" height="70" rx="12" fill="var(--pale)" stroke="var(--pink)" stroke-width="2"/><text x="280" y="84" text-anchor="middle" font-size="30" fill="var(--pink)">I</text>
+<rect x="440" y="40" width="110" height="70" rx="12" fill="var(--paleV)" stroke="var(--vio)" stroke-width="2"/><text x="495" y="84" text-anchor="middle" font-size="30" fill="var(--vio)">R</text>
+<path d="M124 75H218M208 67l10 8-10 8M339 75H433M423 67l10 8-10 8" stroke="var(--ink)" stroke-width="2.5" fill="none"/>
+<text x="172" y="60" text-anchor="middle" font-size="19" fill="var(--ink)">βSI</text>
+<text x="387" y="60" text-anchor="middle" font-size="19" fill="var(--ink)">γI</text>
+<text x="280" y="138" text-anchor="middle" font-size="15" font-weight="500" fill="var(--mute)">S + I + R = N at every moment</text>
+</g></svg>
+<ul>
+<li><b>β</b>, per-capita transmission rate = contact rate × chance a contact infects. Raised by easy spread, short contact needed, risky behaviour, low infectious dose.</li>
+<li><b>γ</b>, per-capita recovery rate. Set by the pathogen, the host's immune system, nutrition, and treatment (antibiotics, antivirals).</li>
+<li>Whole flows: S→I is <b>βSI</b> (like rN in exponential growth); I→R is <b>γI</b>.</li>
+<li>Five inputs: starting S, I, R, plus β and γ (assumed constant).</li>
+</ul>
+</div>
+<div class="full">
+<h3>Basic reproduction number</h3>
+<div class="eq">R₀ = βS / γ</div>
+<p>R₀ = average number of new cases one infected person causes in a susceptible population. Things that move people <i>into</i> I go on top; things that move them <i>out</i> go underneath. <b>R₀ &gt; 1</b>: the disease spreads (epidemic). <b>R₀ ≤ 1</b>: it dies out; R₀ = 1 is the upper limit for an endemic disease. Examples from the reading: Ebola ≈ 2, measles ≈ 18. Flu is about 1.3, which is what the vaccine reading's 23% figure implies.</p>
+<p><b>Compare with life tables</b> (ecology): there R₀ is the net reproductive rate, the average offspring per individual per lifetime (Σ lₓmₓ). In both, R₀ counts “offspring” per individual (babies or new infections), and 1 is the threshold between growth and decline.</p>
+<p><b>Herd immunity</b>: below a critical share of susceptibles the disease can't spread, because susceptible people are surrounded by immune people. Reaching it naturally means many people must catch the disease and run its risk of illness (morbidity) and death (mortality). Vaccines get there without that cost.</p>
+</div>
+</div>
+</div>
+
+<div class="topic" data-t="vax" hidden>
+<div class="notes">
+<div>
+<h3>How a vaccine works</h3>
+<ul>
+<li>Vaccine antigens trigger the same <b>clonal selection</b> as the real pathogen, so memory B, memory helper T and memory cytotoxic T cells form without the illness.</li>
+<li>Real exposure later gets the fast, strong <b>secondary</b> response.</li>
+<li>Soreness or mild fever after a shot is the innate and adaptive immune systems responding.</li>
+<li><b>Vaccination</b> = getting the vaccine. <b>Immunization</b> = the resulting immune memory. In SIR terms an immunized person moves straight from S to R.</li>
+</ul>
+<h3>Kinds of vaccine</h3>
+<ul>
+<li>Attenuated (live but weakened); killed whole pathogen; purified fragments (proteins or polysaccharides); genetically engineered; mRNA.</li>
+<li>Timeline in the reading: 1796 smallpox (using cowpox) → killed pathogens → 1920s purified proteins and polysaccharides → Hepatitis B, first genetically engineered → 2021 first mRNA vaccine (Covid-19).</li>
+</ul>
+</div>
+<div>
+<h3>mRNA vaccines</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>Job</th></tr></thead><tbody>
+<tr><td>mRNA: 5′ cap + antigen code + poly-A tail</td><td>Cap and tail let ribosomes recognize and translate it; codes the antigen, e.g. spike</td></tr>
+<tr><td>Lipid nanoparticle (LNP)</td><td>Protects fragile mRNA in the blood, fuses with the plasma membrane, delivers mRNA</td></tr>
+<tr><td>Salts and acids</td><td>Keep the right pH</td></tr>
+<tr><td>Sucrose</td><td>Lets the vaccine last longer</td></tr>
+</tbody></table></div>
+<ul>
+<li>The antigen is made <b>by your own cells</b>, by ribosomes in the cytoplasm. Older protein vaccines grow the protein in engineered cells in a lab, then purify it.</li>
+<li>Pros: RNA is easy to synthesize in bulk, fast to redesign and scale. Cons: mRNA is fragile, so it needs the LNP and stabilizing.</li>
+<li>Testing: cells in dishes → animals → Phase I (few people: safety, dose) → Phase II (more people: response, dose, schedule) → Phase III (thousands: does it prevent disease?) → FDA. First Covid vaccine ready to test in 42 days.</li>
+</ul>
+</div>
+<div class="full">
+<h3>Boosters vs a new vaccine every year</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>Booster (e.g. Tdap every 5–10 years)</th><th>New annual vaccine (flu, SARS-CoV-2)</th></tr></thead><tbody>
+<tr><td>Why</td><td><b>Waning immunity</b>, a feature of the host</td><td><b>Rapid antigen evolution</b>, a feature of the virus</td></tr>
+<tr><td>Antigen</td><td>Same as before</td><td>Updated to match changed surface proteins</td></tr>
+<tr><td>Evolution</td><td>Most viruses face strong <b>stabilizing selection</b> on surface proteins (changes block cell entry)</td><td>Weaker stabilizing selection + immune pressure keeps selecting new surface proteins</td></tr>
+</tbody></table></div>
+<p>Flu strains are predicted by global surveillance, phylogenetics and evolutionary models about <b>7 months</b> ahead (the time to make the vaccine), so effectiveness is only <b>19–60%</b>. mRNA could shorten that lead time.</p>
+<h3>Vaccine coverage for herd immunity</h3>
+<div class="eq">V<sub>c</sub> = (1 − 1/R₀) / E</div>
+<p>E is vaccine effectiveness. Flu: 23% coverage if E = 100%; 57% if E = 40%; impossible (over 100%) if E = 20%. Higher R₀ needs higher coverage. Herd immunity protects babies too young for a vaccine, the elderly, and immunocompromised people, and it slows viral evolution because less replication means fewer new mutations. Try it in the lab below.</p>
+</div>
+</div>
+</div>
+
+<div class="warn"><b>Watch out for these.</b> The immunity reading says B cells make “non-soluble” antibodies, then that plasma cells secrete soluble ones. Antibodies come in both forms: on the B cell surface, and soluble once secreted. Antigenic drift is <i>not</i> genetic drift. Only APCs carry MHC II, and B cells count as APCs. “Removed” and “recovered” both mean the R box.</div>
+</div></section>
+
+<section class="band labBand" id="lab"><div class="wrap">
+<h2>R₀ and herd immunity lab</h2>
+<p class="lede">An SIR epidemic in a town of 1,000 people with one starting case and a 5-day illness. Change R₀, vaccine effectiveness and how many people are vaccinated, and watch the epidemic grow or fizzle.</p>
+<div class="lab">
+<div class="panel">
+<div class="field"><label for="r0">R₀ <output id="r0o"></output></label><input type="range" id="r0" min="1" max="20" step="0.1" value="1.3"></div>
+<div class="field"><label for="eff">Vaccine effectiveness, E <output id="effo"></output></label><input type="range" id="eff" min="10" max="100" step="1" value="40"></div>
+<div class="field"><label for="cov">People vaccinated <output id="covo"></output></label><input type="range" id="cov" min="0" max="100" step="1" value="30"></div>
+<div class="presets" id="presets"></div>
+</div>
+<div class="panel">
+<div class="stats">
+<div class="stat"><b id="sVc"></b><span>coverage needed for herd immunity</span></div>
+<div class="stat"><b id="sRe"></b><span>effective R after vaccination</span></div>
+<div class="stat"><b id="sInf"></b><span>of the town infected in the end</span></div>
+</div>
+<div class="fig"><svg id="chart" role="img" aria-label="SIR curves over time"></svg></div>
+<p class="verdict" id="verdict"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap">
+<h2>Practice quiz</h2>
+<p class="lede">Pick an answer to see whether it's right and why. <button class="btn" id="qreset" style="margin-left:8px">Start over</button></p>
+<span class="score" id="score">0 / 0</span>
+<div class="qs" id="qs"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Built from the Biological Principles readings (Georgia Tech, CC BY-NC-SA 4.0): Adaptive immune response; Structure and function of viruses; Infectious disease spread; Vaccines. The lab's town size and 5-day illness are example settings.</div></footer>
+
+<script>
+{
+const T={immune:"Adaptive immunity",virus:"Viruses",spread:"Disease spread",vax:"Vaccines"};
+const C=[
+["immune","Which organisms have an adaptive immune system?","Only jawed vertebrates, including humans. Every organism, from bacteria to trees, has innate defenses."],
+["immune","Innate vs adaptive immunity?","Innate: fast, non-specific, found in all organisms. Adaptive: highly specific, takes 1–2 weeks the first time, and remembers, so the second response is faster and stronger."],
+["immune","Humoral vs cell-mediated response?","Humoral: antibodies bind free pathogens so they can't infect cells. Cell-mediated: cytotoxic T cells kill cells that are already infected."],
+["immune","The four categories of adaptive immune cells?","Antigen-presenting cells (APCs), B cells, helper T cells, cytotoxic T cells."],
+["immune","What is an antigen?","A fragment of a pathogen (protein, polysaccharide or lipid) that binds an antigen receptor, either a TCR or an antibody. Example: the SARS-CoV-2 spike protein."],
+["immune","What is a plasma cell?","An activated B cell that secretes huge amounts of soluble antibody into the blood and lymph."],
+["immune","What is V(D)J recombination?","Random rearrangement of V, D and J DNA segments in developing B and T cells. It builds the receptor's variable domain, so each lymphocyte has a unique receptor."],
+["immune","Which cells lack a complete genome?","B and T cells and their progeny (after V(D)J rearrangement), and red blood cells (no nucleus)."],
+["immune","Main antigen-presenting cells?","Macrophages, dendritic cells and B cells. They phagocytose, process, and display fragments on MHC II."],
+["immune","What does MHC II do, and where is it?","Only on APCs. Displays fragments of engulfed pathogens to helper T cells."],
+["immune","What does MHC I do, and where is it?","On nearly every cell. Displays fragments of the cell's own proteins (viral or tumour proteins if something's wrong) to cytotoxic T cells."],
+["immune","What must happen to a substance for it to trigger an adaptive response?","It must be processed and displayed on MHC II."],
+["immune","How is a helper T cell activated?","Its TCR recognizes the matching peptide on an APC's MHC II. It divides into activated helper T cells and memory helper T cells."],
+["immune","How is a B cell activated?","It binds antigen with its surface antibody, takes it in, and shows the peptide on MHC II. An activated helper T cell recognizes this and stimulates it to divide into plasma cells and memory B cells."],
+["immune","How do cytotoxic T cells kill?","First by signalling the target to undergo apoptosis; if that fails, by secreting destructive enzymes."],
+["immune","Why are transplants rejected?","Cytotoxic T cells attack cells showing a different (non-self) MHC I allele, so donors must match at the MHC I loci."],
+["immune","TCR vs antibody?","Both come from V(D)J recombination and bind one antigen. A TCR stays on the T cell and only sees peptide on MHC. An antibody can be on the B cell or secreted, and binds antigen directly."],
+["immune","What is clonal selection?","An antigen activates only lymphocytes whose receptors bind it; the highest-affinity ones divide most, making identical clones. Some fight now, some become long-lived memory cells."],
+["immune","Why is the second exposure response faster and stronger?","There is now an expanded population of memory B and T cells specific to that pathogen."],
+["virus","Minimum structure of any virus?","A nucleic acid genome (DNA or RNA) surrounded by a protein capsid."],
+["virus","What is a viral envelope and where does it come from?","A lipid bilayer taken from the host cell's membrane as the virus leaves. It holds virus-encoded proteins used for entry and recognized by the immune system."],
+["virus","Name three enveloped viruses.","Influenza, coronaviruses (SARS-CoV-2), Ebola."],
+["virus","What is special about the influenza genome?","It is 8 separate RNA segments, and it is complementary to mRNA, so it must be transcribed before translation."],
+["virus","What does RNA-dependent RNA polymerase do for flu?","It replicates the RNA genome and transcribes it into mRNA. Cellular RNA polymerase is DNA-dependent."],
+["virus","Where are flu's genome replication and transcription, and its translation?","Replication and transcription in the host nucleus. Translation by free ribosomes and rough-ER ribosomes; membrane proteins are modified in the ER and Golgi."],
+["virus","How do new flu viruses leave the cell?","They assemble at the plasma membrane and bud off, taking host membrane with them as their envelope."],
+["virus","Why does flu mutate so quickly?","Short replication cycle, mutations every cycle, and no way to correct errors."],
+["virus","What is antigenic drift?","Gradual change in surface proteins from accumulated point mutations. It's why flu vaccines are updated yearly. It is not genetic drift."],
+["virus","What is antigenic shift?","A sudden, major change caused by reassortment: two flu viruses in one cell swap whole genome segments, making a hybrid."],
+["virus","Reassortment vs meiotic recombination?","Like independent assortment (new combinations of units) and crossing over (new genotypes). Unlike crossing over, whole segments are swapped. Only segmented genomes can do it."],
+["virus","What is host spillover?","A virus from another animal (often after reassortment, e.g. in pigs) starts infecting humans. Example: the 2009 swine flu pandemic."],
+["spread","What three routes can pathogens spread by?","Host to host, host to environment to host, and host to vector to host."],
+["spread","What is a vector?","An organism that carries a pathogen between individuals of another species, e.g. mosquitoes."],
+["spread","What is an epidemic?","A rapid increase of a disease above its normal level."],
+["spread","What do S, I and R stand for?","Susceptible, infected (and infectious), recovered (immune). S + I + R = N, constant."],
+["spread","What is β?","The per-capita transmission rate: contact rate times the probability a contact causes infection. The whole flow S→I is βSI."],
+["spread","What is γ?","The per-capita recovery rate. The whole flow I→R is γI."],
+["spread","The five assumptions of the simple SIR model?","Constant N; infected are infectious immediately; equal exposure risk; direct spread (no vector); density-dependent transmission."],
+["spread","Define R₀ and give its SIR formula.","The average number of new cases one infected person causes in a susceptible population. R₀ = βS / γ."],
+["spread","What do R₀ values tell you?","R₀ > 1: the disease spreads, an epidemic. R₀ ≤ 1: it dies out. R₀ = 1 is the upper limit of an endemic disease."],
+["spread","R₀ for Ebola and measles?","Ebola about 2; measles about 18."],
+["spread","R₀ for disease vs R₀ in a life table?","Life table: net reproductive rate, average offspring per lifetime. Disease: average new infections per case. Both count offspring per individual with a threshold of 1."],
+["spread","What is herd immunity, and why is reaching it naturally risky?","Below a critical fraction of susceptibles the disease can't spread. Naturally it requires many infections, with their illness and deaths."],
+["vax","Vaccination vs immunization?","Vaccination is receiving the vaccine. Immunization is the immune memory that results. In SIR terms: straight from S to R."],
+["vax","How does a vaccine create immune memory?","Its antigens drive clonal selection of matching B and T cells; some clones become memory cells, so the real pathogen meets a fast secondary response."],
+["vax","What's in an mRNA vaccine?","mRNA (5′ cap, antigen code, poly-A tail) in lipid nanoparticles, plus salts and acids for pH and sucrose for shelf life."],
+["vax","What do lipid nanoparticles do?","Protect the fragile mRNA in the blood, fuse with the cell's plasma membrane, and deliver the mRNA into the cytoplasm."],
+["vax","Where is the antigen made with an mRNA vaccine vs a protein vaccine?","mRNA: by the recipient's own ribosomes in the cytoplasm. Protein vaccine: in engineered cells in a lab, then purified."],
+["vax","Main advantage and drawback of mRNA vaccines?","Advantage: RNA is quick and cheap to make, change and scale. Drawback: mRNA is fragile and degrades easily."],
+["vax","What does each clinical trial phase test?","Phase I: few people, safety and dose. Phase II: more people, immune response, dose and schedule. Phase III: thousands, does it prevent disease?"],
+["vax","Why boosters for Tdap but a new flu vaccine each year?","Tdap: waning host immunity, same antigens. Flu and SARS-CoV-2: the virus's surface proteins evolve quickly."],
+["vax","Why can flu surface proteins change so much?","Weaker stabilizing selection on their structure, plus immune pressure selecting for new versions."],
+["vax","How effective is the flu vaccine, and why?","19–60%. Strains must be predicted about 7 months ahead, and flu evolves fast."],
+["vax","Formula for vaccine coverage needed for herd immunity?","Vc = (1 − 1/R₀) / E, where E is vaccine effectiveness."],
+["vax","Who depends on herd immunity?","Babies too young for vaccines, the elderly, and immunocompromised people."],
+["vax","Besides protecting people, what else does herd immunity do?","It cuts viral replication, so fewer mutations arise and the virus evolves more slowly."]
+];
+const $=id=>document.getElementById(id);
+let store={};try{store=JSON.parse(localStorage.getItem("bioReview")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("bioReview",JSON.stringify(store))}catch(e){}};
+store.got=store.got||{};
+let topic="all",order=[],pos=0;
+const build=()=>{order=C.map((c,i)=>i).filter(i=>topic==="all"||C[i][0]===topic);pos=0;show()};
+const show=()=>{const fc=$("fc");fc.classList.remove("flip");const c=C[order[pos]];
+$("fTag").textContent=$("bTag").textContent=T[c[0]];$("fQ").textContent=c[1];$("bA").textContent=c[2];
+$("count").textContent=(pos+1)+" / "+order.length;
+const g=order.filter(i=>store.got[i]).length,p=Math.round(g/order.length*100);$("pct").textContent=p+"%";$("bar").style.width=p+"%";
+$("got").textContent=store.got[order[pos]]?"Got it ✓":"Got it"};
+const chips=[["all","All topics"],...Object.entries(T)];
+$("chips").innerHTML=chips.map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="${k==="all"}">${v}</button>`).join("");
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;topic=b.dataset.k;
+for(const x of $("chips").children)x.setAttribute("aria-pressed",x===b);build()});
+const flip=()=>$("fc").classList.toggle("flip");
+$("fc").addEventListener("click",flip);
+const step=d=>{pos=(pos+d+order.length)%order.length;show()};
+$("prev").onclick=()=>step(-1);
+$("got").onclick=()=>{store.got[order[pos]]=1;save();step(1)};
+$("again").onclick=()=>{const i=order[pos];delete store.got[i];save();order.splice(pos,1);order.splice(Math.min(pos+3,order.length),0,i);show()};
+$("shuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}pos=0;show()};
+$("reset").onclick=()=>{store.got={};save();show()};
+document.addEventListener("keydown",e=>{if(e.target.matches("input,select,textarea"))return;const r=$("cards").getBoundingClientRect();if(r.bottom<0)return;
+if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);else if(e.key===" "&&(document.activeElement===$("fc")||document.activeElement===document.body)){e.preventDefault();flip()}});
+build();
+
+// study sheet tabs
+const tabs=$("tabs");tabs.innerHTML=Object.entries(T).map(([k,v],i)=>`<button class="btn" role="tab" data-t="${k}" aria-selected="${i===0}">${v}</button>`).join("");
+tabs.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;
+for(const x of tabs.children)x.setAttribute("aria-selected",x===b);
+for(const s of document.querySelectorAll(".topic"))s.hidden=s.dataset.t!==b.dataset.t});
+
+// lab
+const P=[["Flu",1.3,40],["Flu, good year",1.3,60],["Ebola",2,90],["Measles",18,97]];
+$("presets").innerHTML=P.map((p,i)=>`<button class="btn" data-i="${i}">${p[0]}</button>`).join("");
+$("presets").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const p=P[b.dataset.i];$("r0").value=p[1];$("eff").value=p[2];lab()});
+const s=$("chart");let sim=null;
+const run=(R0,imm)=>{const N=1000,g=0.2,b=R0*g/N,dt=0.1;let I=1,R=Math.round(imm*N),S=N-I-R;const R0s=R;const out=[[0,S,I,R]];let t=0;
+while(t<730){const inf=b*S*I*dt,rec=g*I*dt;S-=inf;I+=inf-rec;R+=rec;t+=dt;if(Math.abs(t-Math.round(t))<dt/2)out.push([Math.round(t),S,I,R]);if(I<0.3&&t>20)break}
+return{pts:out,N,ever:(R+I-R0s)}};
+const draw=()=>{if(!sim)return;const W=s.clientWidth,H=s.clientHeight,m={l:46,r:16,t:14,b:36},pw=W-m.l-m.r,ph=H-m.t-m.b,pts=sim.pts,T1=Math.max(30,pts[pts.length-1][0]);
+const x=t=>m.l+t/T1*pw,y=v=>m.t+ph-v/sim.N*ph;
+const line=k=>pts.map((p,i)=>(i?"L":"M")+x(p[0]).toFixed(1)+" "+y(p[k]).toFixed(1)).join("");
+let g="";for(const v of [0,.25,.5,.75,1]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v*sim.N)}" y2="${y(v*sim.N)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v*sim.N)+5}" text-anchor="end">${v*100}%</text>`}
+const step=T1>200?100:T1>80?20:10;for(let t=0;t<=T1;t+=step*(W<520?2:1))g+=`<text x="${x(t)}" y="${H-12}" text-anchor="middle">${t}</text>`;
+g+=`<text x="${W-m.r}" y="${H-12}" text-anchor="end">days</text>`;
+const last=pts[pts.length-1],lab=(k,txt,col)=>`<text x="${W-m.r-4}" y="${Math.min(H-m.b-6,Math.max(m.t+14,y(last[k])-8))}" text-anchor="end" style="fill:${col};font-weight:700">${txt}</text>`;
+const pk=pts.reduce((a,p)=>p[2]>a[2]?p:a,pts[0]);
+g+=`<path d="${line(1)}" fill="none" stroke="var(--vio)" stroke-width="2.5"/><path d="${line(3)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 4"/><path d="${line(2)}" fill="none" stroke="var(--pink)" stroke-width="3.5"/>`;
+g+=lab(1,"Susceptible","var(--vio)")+lab(3,"Recovered or immune","var(--mute)");
+g+=pk[2]>8?`<text x="${Math.min(x(pk[0])+8,W-m.r-150)}" y="${Math.max(m.t+14,y(pk[2])-8)}" style="fill:var(--pink);font-weight:700">Infected, peak ${Math.round(pk[2]/sim.N*100)}%</text>`:`<text x="${m.l+8}" y="${y(0)-10}" style="fill:var(--pink);font-weight:700">Infected stays near zero</text>`;
+s.innerHTML=g};
+const chartRO=new ResizeObserver(draw);chartRO.observe(s);
+const lab=()=>{const R0=+$("r0").value,E=+$("eff").value/100,V=+$("cov").value/100;
+$("r0o").textContent=R0.toFixed(1);$("effo").textContent=Math.round(E*100)+"%";$("covo").textContent=Math.round(V*100)+"%";
+const vc=(1-1/R0)/E,re=R0*(1-V*E);
+$("sVc").textContent=vc>1?"Not reachable":Math.ceil(vc*100)+"%";$("sRe").textContent=re.toFixed(2);
+sim=run(R0,V*E);const ever=sim.ever/sim.N;$("sInf").textContent=(ever<0.01?"<1":Math.round(ever*100))+"%";
+$("verdict").textContent=vc>1?`Even vaccinating everyone can't stop it: 100% coverage × ${Math.round(E*100)}% effectiveness immunizes fewer than the ${Math.round((1-1/R0)*100)}% (1 − 1/R₀) that must be immune.`:
+re<=1?`Herd immunity: effective R is ${re.toFixed(2)} (≤ 1), so the outbreak fizzles.`:`Effective R is ${re.toFixed(2)} (> 1), so an epidemic takes off. Vaccinate at least ${Math.ceil(vc*100)}% to stop it.`;
+draw()};
+for(const id of ["r0","eff","cov"])$(id).addEventListener("input",lab);
+lab();
+
+// quiz
+const Q=[
+["Which cell type displays antigen fragments on Class II MHC to activate helper T cells?",["Cytotoxic T cell","Antigen-presenting cell such as a macrophage","Plasma cell","Red blood cell"],1,"Only APCs (macrophages, dendritic cells, B cells) carry MHC II, and helper T cells read it."],
+["A respiratory cell infected with influenza is recognized and killed because…",["it displays viral peptides on MHC I, which cytotoxic T cells recognize","antibodies enter the cell and destroy the virus","it displays viral peptides on MHC II to helper T cells","it lacks a complete genome"],0,"Almost every cell shows fragments of the proteins it makes on MHC I; CTLs kill cells showing non-self peptides."],
+["Why does a mature B cell's DNA differ from a skin cell's DNA in the same person?",["B cells lose their nucleus","V, D and J segments were randomly rearranged in the B cell lineage","Plasma cells copy viral genes","Skin cells undergo antigenic drift"],1,"V(D)J recombination happens only in developing B and T cells, so they and their progeny lack a complete genome."],
+["After activation by a helper T cell, a B cell divides into…",["cytotoxic T cells and APCs","plasma cells and memory B cells","macrophages and dendritic cells","helper T cells and memory T cells"],1,"Plasma cells secrete soluble antibody; memory B cells persist for future exposures."],
+["Which statement is true of BOTH T-cell receptors and antibodies?",["Both can be secreted into blood","Both bind antigen only when it sits on MHC","Both are generated by V(D)J recombination and each cell's receptor binds one antigen","Both are made by APCs"],2,"Only antibodies can be secreted, and only TCRs need MHC. Both come from V(D)J recombination and are specific."],
+["The secondary immune response is faster and stronger mainly because of…",["innate mucus","clonal expansion that left many long-lived memory cells","antigenic drift","new V(D)J rearrangements at each infection"],1,"Clonal selection expanded matching B and T cells, and memory cells persist for decades."],
+["An enveloped virus's envelope comes from…",["the viral genome","the host cell membrane as the virus buds out","the capsid","the host nucleus"],1,"The lipid bilayer is taken from the host. Viral proteins are embedded in it."],
+["Why must influenza make mRNA from its genome before translation?",["Its genome is DNA","Its RNA genome is complementary to mRNA, like a template strand","Ribosomes can't read RNA","Its genome is in the capsid"],1,"Its RNA-dependent RNA polymerase transcribes the complementary genome into translatable mRNA."],
+["A pig is infected with a human flu strain and a pig flu strain at once. A new virus with segments from both appears. This is…",["antigenic drift","genetic drift","antigenic shift by reassortment","V(D)J recombination"],2,"Swapping whole genome segments is reassortment, which causes antigenic shift. It needs a segmented genome."],
+["Antigenic drift is most similar to…",["genetic drift changing allele frequencies by chance","new alleles arising by mutation","crossing over in meiosis","independent assortment"],1,"Drift is the accumulation of point mutations, despite its name sounding like genetic drift."],
+["In the SIR model, the rate at which the whole population moves from S to I is…",["β","βSI","γI","βS/γ"],1,"Like rN in exponential growth, multiply the per-capita rate β by S and by I."],
+["A new antiviral doubles the recovery rate γ. R₀ will…",["double","halve","stay the same","become zero"],1,"R₀ = βS/γ, so doubling γ halves R₀: people are infectious for half as long."],
+["A disease has R₀ = 0.8 in a population. You predict…",["an epidemic","the disease dies out","exactly one new case per case","herd immunity is impossible"],1,"R₀ ≤ 1 means each case causes fewer than one new case on average, so spread fizzles."],
+["How is R₀ for a disease like R₀ in a life table?",["Both measure deaths per year","Both count 'offspring' per individual, with 1 as the threshold for growth","Both equal β/γ","Both measure vaccine coverage"],1,"Life-table R₀ = offspring per lifetime; disease R₀ = new infections per case. Above 1 grows."],
+["In an mRNA vaccine, where is the antigen protein made?",["In a factory, then purified","In the recipient's nucleus","By ribosomes in the cytoplasm of the recipient's cells","In the lipid nanoparticle"],2,"The LNP delivers mRNA into the cytoplasm, where the person's own ribosomes translate it."],
+["Which parts must the vaccine mRNA have to be translated?",["A promoter and an intron","A 5′ cap, the antigen code and a poly-A tail","A capsid and envelope","An MHC I gene"],1,"The cap and poly-A tail let ribosomes recognize the mRNA."],
+["Why do adults get Tdap boosters every 5–10 years?",["The bacteria evolve new antigens yearly","Immunity in the host wanes over time","Reassortment","The vaccine is mRNA"],1,"Boosters use the same antigens to top up memory cells. Annual flu shots instead track a fast-evolving virus."],
+["A disease has R₀ = 5 and a vaccine that is 100% effective. What coverage gives herd immunity?",["20%","50%","80%","100%"],2,"Vc = (1 − 1/5)/1 = 0.8 = 80%."],
+["Same disease (R₀ = 5) but the vaccine is only 80% effective. Coverage needed?",["64%","80%","100%","Over 100%, so impossible"],2,"Vc = 0.8 / 0.8 = 1.0, so everyone must be vaccinated."],
+["Why does herd immunity matter even if vaccines are widely available?",["Vaccines cause disease","Babies, the elderly and immunocompromised people may not be immune even when vaccinated, or can't be","It speeds viral evolution","It raises R₀"],1,"Those groups rely on immune people around them. Herd immunity also slows viral evolution."]
+];
+let ans={};
+const qr=()=>{$("qs").innerHTML=Q.map((q,i)=>`<div class="qq" data-q="${i}"><h4><span>${i+1}.</span>${q[0]}</h4>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<p class="why" hidden></p></div>`).join("");ans={};sc()};
+const sc=()=>{const n=Object.keys(ans).length,r=Object.values(ans).filter(Boolean).length;$("score").textContent=`${r} / ${n} correct · ${Q.length-n} left`};
+$("qs").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const box=b.closest(".qq"),i=+box.dataset.q;if(i in ans)return;
+const q=Q[i],j=+b.dataset.j,ok=j===q[2];ans[i]=ok;
+box.querySelectorAll(".opt")[q[2]].classList.add("right");if(!ok)b.classList.add("wrong");
+const w=box.querySelector(".why");w.hidden=false;w.textContent=(ok?"Correct. ":"Not quite. ")+q[3];sc()});
+$("qreset").onclick=qr;qr();
+}
+</script>
+</body>
+</html>
